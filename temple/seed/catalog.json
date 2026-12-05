@@ -1,0 +1,1381 @@
+{
+ "POOJAS": [
+  {
+   "id": "sashti-abhishekam",
+   "featured": true,
+   "name": "Sashti Navapashana Murugan Abhishekam",
+   "name_ta": "சஷ்டி நவபாஷாண முருகன் அபிஷேகம்",
+   "temple": "poonamallee",
+   "deity": "Murugan",
+   "category": "pooja",
+   "tagline": "Panchamirtha abhishekam to Lord Murugan on Sashti – for courage, health and victory over obstacles",
+   "date": "2026-11-29",
+   "time": "07:00 AM",
+   "cutoff": "2026-11-28",
+   "sankalpam": "Name, Nakshatra & Rasi",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXbolQ0fcp2i9Ugw46BP1JZ5AGa4cT2jj6fqigt7p8r4ivTw8nuDEspm-i9qzT2F4flNbmoEDXoACLLUtKoegfP9bOT9PGYqtDzgdYCUSXG3DqPTGdcsJOGJZv4F6Wbj2kez9BJZuDJRxl=w1600",
+   "rating": 4.9,
+   "reviews": 264,
+   "booked": 1870,
+   "pkgs": [
+    {
+     "id": "family",
+     "name": "Family",
+     "name_ta": "குடும்பம்",
+     "persons": 5,
+     "price": 1501,
+     "mrp": 2200
+    },
+    {
+     "id": "pair",
+     "name": "Pair",
+     "name_ta": "தம்பதி",
+     "persons": 2,
+     "price": 751,
+     "mrp": 1100
+    },
+    {
+     "id": "single",
+     "name": "Single",
+     "name_ta": "தனி நபர்",
+     "persons": 1,
+     "price": 451,
+     "mrp": 650
+    }
+   ],
+   "priest": 0,
+   "live": true,
+   "benefits": [
+    [
+     "Courage & Victory",
+     "Removes fear and obstacles with the grace of the Vel"
+    ],
+    [
+     "Health",
+     "Relief from long-standing ailments"
+    ],
+    [
+     "Child Blessing",
+     "Sashti vratham for santhana prapti"
+    ],
+    [
+     "Family Peace",
+     "Harmony and protection for the family"
+    ]
+   ],
+   "about": "Sashti, the sixth day of the moon, is most sacred to Lord Murugan. Abhishekam with milk, honey, panchamirtham and vibhuti to the Navapashana Murugan is believed to remove obstacles and bless devotees with courage and good health."
+  },
+  {
+   "id": "sahasra-chandi",
+   "yagam": true,
+   "name": "Karya Siddhi Sahasra Chandi Maha Yagna",
+   "name_ta": "கார்ய சித்தி சஹஸ்ர சண்டி மகா யாகம்",
+   "temple": "varahi-salem",
+   "deity": "Durga",
+   "category": "pooja",
+   "tagline": "48 days continuous yagna to remove all doshas and achieve success in all endeavours",
+   "date": "2026-12-15",
+   "time": "05:30 AM",
+   "cutoff": "2026-12-13",
+   "sankalpam": "Vedic Archana",
+   "img": "https://images.unsplash.com/photo-1630764883473-e8c2056f0589?auto=format&fit=crop&w=1200&q=70",
+   "rating": 4.9,
+   "reviews": 312,
+   "booked": 2140,
+   "pkgs": [
+    {
+     "id": "family",
+     "name": "Family",
+     "name_ta": "குடும்பம்",
+     "persons": 5,
+     "price": 3000,
+     "mrp": 5000
+    },
+    {
+     "id": "pair",
+     "name": "Pair",
+     "name_ta": "தம்பதி",
+     "persons": 2,
+     "price": 1299,
+     "mrp": 2000
+    },
+    {
+     "id": "single",
+     "name": "Single",
+     "name_ta": "தனி நபர்",
+     "persons": 1,
+     "price": 799,
+     "mrp": 1000
+    }
+   ],
+   "priest": 0,
+   "live": true,
+   "benefits": [
+    [
+     "Health & Vitality",
+     "Overcomes chronic illness, relieves stress, promotes longevity"
+    ],
+    [
+     "Wealth & Prosperity",
+     "Invokes Goddess Lakshmi for abundance and debt relief"
+    ],
+    [
+     "Career & Business",
+     "Clears obstacles in jobs, promotions and ventures"
+    ],
+    [
+     "Marriage Harmony",
+     "Resolves delays in matrimony and brings family unity"
+    ]
+   ],
+   "about": "Chandi is the fierce form of Adi Parasakthi combining Saraswati, Lakshmi and Parvati. Participating in a Chandi Yagam with sankalpam is believed to free one from doshas, fulfil righteous desires and bring peace, prosperity and success."
+  },
+  {
+   "id": "kubera-lakshmi",
+   "name": "Kubera Lakshmi Pooja",
+   "name_ta": "குபேர லட்சுமி பூஜை",
+   "temple": "poonamallee",
+   "deity": "Kuberar",
+   "category": "pooja",
+   "tagline": "For wealth, debt relief and prosperity in business",
+   "date": "2026-12-04",
+   "time": "06:00 PM",
+   "cutoff": "2026-12-03",
+   "sankalpam": "Name & Nakshatra",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXbolQ0fcp2i9Ugw46BP1JZ5AGa4cT2jj6fqigt7p8r4ivTw8nuDEspm-i9qzT2F4flNbmoEDXoACLLUtKoegfP9bOT9PGYqtDzgdYCUSXG3DqPTGdcsJOGJZv4F6Wbj2kez9BJZuDJRxl=w1600",
+   "rating": 4.8,
+   "reviews": 528,
+   "booked": 5320,
+   "pkgs": [
+    {
+     "id": "family",
+     "name": "Family",
+     "name_ta": "குடும்பம்",
+     "persons": 5,
+     "price": 1501,
+     "mrp": 2500
+    },
+    {
+     "id": "pair",
+     "name": "Pair",
+     "name_ta": "தம்பதி",
+     "persons": 2,
+     "price": 801,
+     "mrp": 1200
+    },
+    {
+     "id": "single",
+     "name": "Single",
+     "name_ta": "தனி நபர்",
+     "persons": 1,
+     "price": 501,
+     "mrp": 750
+    }
+   ],
+   "priest": 1,
+   "live": false,
+   "benefits": [
+    [
+     "Wealth",
+     "Blessings of Kuberar for steady income"
+    ],
+    [
+     "Debt Relief",
+     "Removes financial burdens"
+    ],
+    [
+     "Business Growth",
+     "New opportunities and customers"
+    ],
+    [
+     "Family Peace",
+     "Harmony at home"
+    ]
+   ],
+   "about": "Lord Kubera is the treasurer of the Devas. Worshipping Lord Kubera together with Mahalakshmi on a Friday or Pournami brings lasting wealth and removes debts."
+  },
+  {
+   "id": "pradosham-abhishekam",
+   "name": "Pradosham Shiva Abhishekam",
+   "name_ta": "பிரதோஷ சிவ அபிஷேகம்",
+   "temple": "poonamallee",
+   "deity": "Shiva",
+   "category": "pooja",
+   "tagline": "Abhishekam to Lord Shiva and Nandi during the sacred Pradosha kalam",
+   "date": "2026-12-02",
+   "time": "04:30 PM",
+   "cutoff": "2026-12-01",
+   "sankalpam": "Name, Nakshatra & Gothram",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QsEsXY_TUEVwfyjkRKif6ZlqGqzQxteEjkbfziSFFQekxKjFrzHnLXxis7T3ZGyhB2U1RQwpfPHaNJcitmGcZURrk46YF5XUupsddWubAtaiJQfDkf-mnmOtSmPOAKCDBBAGtkGlqKwgE=w1600",
+   "rating": 4.9,
+   "reviews": 401,
+   "booked": 3890,
+   "pkgs": [
+    {
+     "id": "family",
+     "name": "Family",
+     "name_ta": "குடும்பம்",
+     "persons": 5,
+     "price": 1100,
+     "mrp": 1800
+    },
+    {
+     "id": "pair",
+     "name": "Pair",
+     "name_ta": "தம்பதி",
+     "persons": 2,
+     "price": 601,
+     "mrp": 900
+    },
+    {
+     "id": "single",
+     "name": "Single",
+     "name_ta": "தனி நபர்",
+     "persons": 1,
+     "price": 351,
+     "mrp": 500
+    }
+   ],
+   "priest": 2,
+   "live": true,
+   "benefits": [
+    [
+     "Removes Sins",
+     "Washes away karmic burdens"
+    ],
+    [
+     "Mental Peace",
+     "Calms the mind"
+    ],
+    [
+     "Health",
+     "Relief from ailments"
+    ],
+    [
+     "Moksha",
+     "Spiritual progress"
+    ]
+   ],
+   "about": "Pradosham is the twilight period on the 13th thithi, most dear to Lord Shiva. Abhishekam during this time is said to grant the merit of a hundred poojas."
+  },
+  {
+   "id": "navagraha-shanti",
+   "yagam": true,
+   "name": "Navagraha Shanti Homam",
+   "name_ta": "நவக்கிரக சாந்தி ஹோமம்",
+   "temple": "varahi-salem",
+   "deity": "Navagraha",
+   "category": "pooja",
+   "tagline": "Pacifies all nine planets and removes planetary doshas",
+   "date": "2026-12-20",
+   "time": "07:00 AM",
+   "cutoff": "2026-12-18",
+   "sankalpam": "Name, Nakshatra & Rasi",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SsCib8gPHFy0ihhoea0qglksMGnpiD3yAxiQIiW0i3NZU8_veozZhC44WjBXxwG4I2w4jGd2LqbezJNY9UWaC2FrPZ-zIrxT8kAneV2LiqKLOfH6tqC6yk2sIPK2InASscKCUcDQ=w1600",
+   "rating": 4.7,
+   "reviews": 198,
+   "booked": 1210,
+   "pkgs": [
+    {
+     "id": "family",
+     "name": "Family",
+     "name_ta": "குடும்பம்",
+     "persons": 5,
+     "price": 2100,
+     "mrp": 3200
+    },
+    {
+     "id": "pair",
+     "name": "Pair",
+     "name_ta": "தம்பதி",
+     "persons": 2,
+     "price": 1100,
+     "mrp": 1600
+    },
+    {
+     "id": "single",
+     "name": "Single",
+     "name_ta": "தனி நபர்",
+     "persons": 1,
+     "price": 651,
+     "mrp": 900
+    }
+   ],
+   "priest": 2,
+   "live": false,
+   "benefits": [
+    [
+     "Dosha Nivarthi",
+     "Removes graha doshas"
+    ],
+    [
+     "Career",
+     "Smooth progress"
+    ],
+    [
+     "Health",
+     "Protection"
+    ],
+    [
+     "Education",
+     "Focus for students"
+    ]
+   ],
+   "about": "Navagraha Shanti Homam is performed to propitiate the nine planets and reduce malefic effects shown in one's horoscope."
+  },
+  {
+   "id": "annadhanam-archana",
+   "name": "Annadhanam with Archana",
+   "name_ta": "அன்னதானம் மற்றும் அர்ச்சனை",
+   "temple": "poonamallee",
+   "deity": "Kuberar",
+   "category": "virtual",
+   "tagline": "\"Annam Param Brahmam\" – feed devotees in your family name",
+   "date": "2026-12-07",
+   "time": "12:00 PM",
+   "cutoff": "2026-12-06",
+   "sankalpam": "Name & Nakshatra",
+   "img": "https://images.unsplash.com/photo-1767324672758-d3958e80f6ea?auto=format&fit=crop&w=900&q=70",
+   "rating": 5,
+   "reviews": 145,
+   "booked": 980,
+   "pkgs": [
+    {
+     "id": "family",
+     "name": "Family",
+     "name_ta": "குடும்பம்",
+     "persons": 5,
+     "price": 2501,
+     "mrp": 3000
+    },
+    {
+     "id": "pair",
+     "name": "Pair",
+     "name_ta": "தம்பதி",
+     "persons": 2,
+     "price": 1001,
+     "mrp": 1500
+    },
+    {
+     "id": "single",
+     "name": "Single",
+     "name_ta": "தனி நபர்",
+     "persons": 1,
+     "price": 501,
+     "mrp": 700
+    }
+   ],
+   "priest": 1,
+   "live": false,
+   "benefits": [
+    [
+     "Punya",
+     "Highest merit of food offering"
+    ],
+    [
+     "Ancestors",
+     "Pitru blessings"
+    ],
+    [
+     "Prosperity",
+     "Abundance at home"
+    ],
+    [
+     "Joy",
+     "Blessings of many"
+    ]
+   ],
+   "about": "Giving food is a virtue; giving it with love is the highest virtue. Your sankalpam is chanted before the meal is served to devotees."
+  },
+  {
+   "id": "aarti-special",
+   "name": "Maha Deepa Aarti",
+   "name_ta": "மகா தீப ஆரத்தி",
+   "temple": "poonamallee",
+   "deity": "Murugan",
+   "category": "aarti",
+   "tagline": "Evening Maha Aarti with your sankalpam",
+   "date": "2026-12-05",
+   "time": "07:00 PM",
+   "cutoff": "2026-12-05",
+   "sankalpam": "Name & Nakshatra",
+   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLc7_kf0FMmkwaBVwcb6XEO9jndwhs98ChT6FI8Y7ViDU44Fl9S61DMruoj6cIMfmILwxhE64cA_becpOjtIUXoxJUFZMT7zFrTESCItHcrxI1i88KkfnU8aTw8A_c2gckYmP_2JG6KTAGQ=w1600",
+   "rating": 4.8,
+   "reviews": 88,
+   "booked": 620,
+   "pkgs": [
+    {
+     "id": "family",
+     "name": "Family",
+     "name_ta": "குடும்பம்",
+     "persons": 5,
+     "price": 501,
+     "mrp": 800
+    },
+    {
+     "id": "pair",
+     "name": "Pair",
+     "name_ta": "தம்பதி",
+     "persons": 2,
+     "price": 301,
+     "mrp": 450
+    },
+    {
+     "id": "single",
+     "name": "Single",
+     "name_ta": "தனி நபர்",
+     "persons": 1,
+     "price": 151,
+     "mrp": 250
+    }
+   ],
+   "priest": 1,
+   "live": true,
+   "benefits": [
+    [
+     "Light",
+     "Removes darkness from life"
+    ],
+    [
+     "Peace",
+     "Calm household"
+    ],
+    [
+     "Protection",
+     "Wards off negativity"
+    ],
+    [
+     "Blessings",
+     "Daily grace"
+    ]
+   ],
+   "about": "The Maha Deepa Aarti is offered with ghee lamps and camphor while your names are recited before the deity."
+  },
+  {
+   "id": "special-darshan",
+   "daily": true,
+   "capacity": 30,
+   "times": [
+    "7:00 AM",
+    "10:00 AM",
+    "5:00 PM",
+    "7:00 PM"
+   ],
+   "name": "Special Darshan (VIP)",
+   "name_ta": "சிறப்பு தரிசனம்",
+   "temple": "poonamallee",
+   "deity": "Murugan",
+   "category": "darshan",
+   "tagline": "Priority darshan with prasadam for devotees visiting in person",
+   "date": "2026-12-01",
+   "time": "Daily slots",
+   "cutoff": "2026-12-31",
+   "sankalpam": "Name",
+   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLd4J8ZlFljhzh5LWTzY7IlA7Sk4kDkWeSm3mI6PGEFdWtbW9fJNd9x9NX6zGcDBrPJxTjFJbkQnj_QGKx-lthDq1L556wBjyJj2AbHzpZK1cRx1Ej9YIhRnkHJbwN-v5EqdqQ4F3xaeSIw=w1600",
+   "rating": 4.6,
+   "reviews": 75,
+   "booked": 1430,
+   "pkgs": [
+    {
+     "id": "family",
+     "name": "Family",
+     "name_ta": "குடும்பம்",
+     "persons": 5,
+     "price": 1000,
+     "mrp": 1200
+    },
+    {
+     "id": "pair",
+     "name": "Pair",
+     "name_ta": "தம்பதி",
+     "persons": 2,
+     "price": 500,
+     "mrp": 600
+    },
+    {
+     "id": "single",
+     "name": "Single",
+     "name_ta": "தனி நபர்",
+     "persons": 1,
+     "price": 250,
+     "mrp": 300
+    }
+   ],
+   "priest": 1,
+   "live": false,
+   "benefits": [
+    [
+     "Priority",
+     "Short queue"
+    ],
+    [
+     "Prasadam",
+     "Special prasadam"
+    ],
+    [
+     "Archana",
+     "Name archana"
+    ],
+    [
+     "Peace",
+     "Unhurried darshan"
+    ]
+   ],
+   "about": "Book a time slot and receive a QR ticket. Show the QR at the entrance for priority darshan."
+  },
+  {
+   "id": "kanakadhara-homam",
+   "yagam": true,
+   "name": "Kanakadhara Homam",
+   "name_ta": "கனகதாரா ஹோமம்",
+   "temple": "poonamallee",
+   "deity": "Lakshmi",
+   "category": "pooja",
+   "tagline": "Recitation of Kanakadhara Stotram with homam for showers of gold",
+   "date": "2026-12-11",
+   "time": "08:00 AM",
+   "cutoff": "2026-12-10",
+   "sankalpam": "Vedic Archana",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3mMuTFgF3nK5aOiQ2Y92PgwSvN-z5k0bEA57J9GGfCNKocpidhqq0nvGROCk9x13kt1xOiGBsZ8YAorcROGf96k2wsvEfTQjI6a6ve_Tanig7AFbx6UDeQbE1wvRgIzlk0-RGKXguEPaI=w1600",
+   "rating": 4.8,
+   "reviews": 156,
+   "booked": 870,
+   "pkgs": [
+    {
+     "id": "family",
+     "name": "Family",
+     "name_ta": "குடும்பம்",
+     "persons": 5,
+     "price": 2500,
+     "mrp": 3500
+    },
+    {
+     "id": "pair",
+     "name": "Pair",
+     "name_ta": "தம்பதி",
+     "persons": 2,
+     "price": 1300,
+     "mrp": 1800
+    },
+    {
+     "id": "single",
+     "name": "Single",
+     "name_ta": "தனி நபர்",
+     "persons": 1,
+     "price": 750,
+     "mrp": 1000
+    }
+   ],
+   "priest": 0,
+   "live": true,
+   "benefits": [
+    [
+     "Gold & Wealth",
+     "Lakshmi kataksham"
+    ],
+    [
+     "Debt Free",
+     "Clears loans"
+    ],
+    [
+     "Home",
+     "Own house blessings"
+    ],
+    [
+     "Success",
+     "Fulfils desires"
+    ]
+   ],
+   "about": "Composed by Adi Shankaracharya, the Kanakadhara Stotram brought a shower of golden amlas. The homam invokes the same grace of Mahalakshmi."
+  }
+ ],
+ "TEMPLES": [
+  {
+   "id": "poonamallee",
+   "name": "Sri Navapasana Raja Murugan Temple",
+   "name_ta": "ஸ்ரீ நவபாஷாண ராஜ முருகன் கோயில்",
+   "city": "Poonamallee, Chennai",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6LL8tTNFFDPkQQ8c7MfFAs3jDp9_LC0NG74ssNDCpMsuBqgTZ3K2-1pUasJjCqfDt1eD1Og_rTN-Fb-kOqeAMUUyVDPaD5MSKQbhwi8R5eJXDM0wSCdNkCespB3Igh6wEWuFVxg=w1600",
+   "deity": "Murugan",
+   "history": "Sri Navapasana Raja Murugan Temple is a Siddhar Peedam on Murugan Kovil Street, North Poonamallee, Chennai. Lord Murugan is worshipped here in the Navapashanam tradition of the Siddhars – a sacred compound of nine minerals. Daily abhishekam, Sashti and Kiruthigai poojas and Annadhanam are performed for devotees."
+  },
+  {
+   "id": "varahi-salem",
+   "name": "Sri Aadhi Varahi Temple",
+   "name_ta": "ஸ்ரீ ஆதி வாராஹி கோயில்",
+   "city": "Salem",
+   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLc4Yl_YBPAmHw_888jPwA43MVJa13ymst8iwm17n0UfPfrbxwlo-lTIhSkiF1SHLFUxZ9y_XnhrX8LTicN5vft2rg3DAgQNV8wQKfcogULcHSSVTPsZ_i9VBpIe7YELz_t586qInQ=w1600",
+   "deity": "Varahi",
+   "history": "A powerful shrine of Goddess Varahi near Vazhapadi, Salem, known for continuous yagnas and Chandi homams performed by experienced Vedic priests."
+  }
+ ],
+ "PRIESTS": [
+  {
+   "name": "Sivasri Ramanatha Sivachariyar",
+   "exp": 22,
+   "spec": "Homam, Chandi Yagna",
+   "img": "https://placehold.co/400x400/5f1712/f6c453?text=Trustee%201&font=playfair-display"
+  },
+  {
+   "name": "Sri Venkatesa Gurukkal",
+   "exp": 15,
+   "spec": "Kubera Lakshmi Pooja",
+   "img": "https://placehold.co/400x400/5f1712/f6c453?text=Trustee%202&font=playfair-display"
+  },
+  {
+   "name": "Sri Bala Subramania Sastrigal",
+   "exp": 18,
+   "spec": "Navagraha Shanti",
+   "img": "https://placehold.co/400x400/5f1712/f6c453?text=Trustee%203&font=playfair-display"
+  }
+ ],
+ "SUB_PLANS": [
+  {
+   "id": "pradosham",
+   "name": "Pradosham Archana",
+   "ta": "பிரதோஷ அர்ச்சனை",
+   "per": "Twice a month",
+   "price": 251,
+   "icon": "<iconify-icon icon=game-icons:trident></iconify-icon>"
+  },
+  {
+   "id": "pournami",
+   "name": "Pournami Archana",
+   "ta": "பௌர்ணமி அர்ச்சனை",
+   "per": "Monthly",
+   "price": 151,
+   "icon": "<iconify-icon icon=mdi:moon-full></iconify-icon>"
+  },
+  {
+   "id": "sashti",
+   "name": "Sashti Archana",
+   "ta": "சஷ்டி அர்ச்சனை",
+   "per": "Twice a month",
+   "price": 201,
+   "icon": "<iconify-icon icon=lucide:feather></iconify-icon>"
+  },
+  {
+   "id": "amavasai",
+   "name": "Amavasai Tharpanam",
+   "ta": "அமாவாசை தர்ப்பணம்",
+   "per": "Monthly",
+   "price": 301,
+   "icon": "<iconify-icon icon=mdi:moon-new></iconify-icon>"
+  },
+  {
+   "id": "all",
+   "name": "All Four – Complete",
+   "ta": "நான்கும் சேர்த்து",
+   "per": "Monthly",
+   "price": 699,
+   "icon": "<iconify-icon icon=lucide:flame></iconify-icon>",
+   "best": true
+  }
+ ],
+ "PRODUCT_GROUPS": [
+  {
+   "id": "siddha",
+   "name": "Siddha & Herbal Products",
+   "ta": "சித்த & மூலிகை பொருட்கள்"
+  },
+  {
+   "id": "spiritual",
+   "name": "Spiritual & Temple Items",
+   "ta": "ஆன்மீக & கோயில் பொருட்கள்"
+  }
+ ],
+ "PRODUCTS": [
+  {
+   "id": "kandankathiri-lehyam",
+   "group": "siddha",
+   "name": "Kandankathiri Lehyam",
+   "ta": "கண்டங்கத்திரி லேகியம்",
+   "price": 350,
+   "mrp": 400,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-ol7q60gf9g.jpg?w=800&q=80",
+   "cat": "Lehyam",
+   "stock": 30,
+   "desc": "Siddha lehyam prepared with Kandankathiri (Solanum xanthocarpum). Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
+  },
+  {
+   "id": "prasava-lehyam",
+   "group": "siddha",
+   "name": "Prasava Lehyam",
+   "ta": "பிரசவ லேகியம்",
+   "price": 350,
+   "mrp": 400,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-malayambakkam-chennai-butter-distributors-bpdkkfwmj8.jpg?w=800&q=80",
+   "cat": "Lehyam",
+   "stock": 30,
+   "desc": "Traditional Siddha lehyam for women after childbirth. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
+  },
+  {
+   "id": "n-pain-cure-oil",
+   "group": "siddha",
+   "name": "N Pain Cure Oil (Spray)",
+   "ta": "என் பெயின் க்யூர் ஆயில்",
+   "price": 250,
+   "mrp": 300,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-k0yd5un868.jpg?w=800&q=80",
+   "cat": "Oil",
+   "stock": 40,
+   "desc": "Herbal oil spray – as printed on the pack: relief from joint pain & body ache. For external use only."
+  },
+  {
+   "id": "viralli-ghee",
+   "group": "siddha",
+   "name": "Viralli Ghee",
+   "ta": "விரல்லி நெய்",
+   "price": 300,
+   "mrp": 350,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-3qd0xx6b6x.jpg?w=800&q=80",
+   "cat": "Ghee",
+   "stock": 25,
+   "desc": "Pure ghee from Viralli Herbals Pharma."
+  },
+  {
+   "id": "k-cure-capsule",
+   "group": "siddha",
+   "name": "K Cure Capsule",
+   "ta": "கே க்யூர் கேப்சூல்",
+   "price": 300,
+   "mrp": 350,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-9r1uugdl6e.jpg?w=800&q=80",
+   "cat": "Capsules",
+   "stock": 40,
+   "desc": "Siddha proprietary capsule. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
+  },
+  {
+   "id": "viralli-liv-capsule",
+   "group": "siddha",
+   "name": "Viralli Liv Capsule",
+   "ta": "விரல்லி லிவ் கேப்சூல்",
+   "price": 300,
+   "mrp": 350,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-malayambakkam-chennai-physiotherapy-centres-88cntuisji.jpg?w=800&q=80",
+   "cat": "Capsules",
+   "stock": 40,
+   "desc": "Siddha herbal capsule for liver care. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
+  },
+  {
+   "id": "kazhacchikkai-capsule",
+   "group": "siddha",
+   "name": "Kazhacchikkai Capsule",
+   "ta": "கழற்சிக்காய் கேப்சூல்",
+   "price": 250,
+   "mrp": 300,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-apsfv7jniw.jpg?w=800&q=80",
+   "cat": "Capsules",
+   "stock": 40,
+   "desc": "Capsules made with Kazhacchikkai (Caesalpinia bonduc). Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
+  },
+  {
+   "id": "avarampoo-capsule",
+   "group": "siddha",
+   "name": "Avarampoo Capsule",
+   "ta": "ஆவாரம்பூ கேப்சூல்",
+   "price": 250,
+   "mrp": 300,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-3jij2i7lxn.jpg?w=800&q=80",
+   "cat": "Capsules",
+   "stock": 40,
+   "desc": "Capsules made with Avarampoo (Tanner's cassia flower). Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
+  },
+  {
+   "id": "triphala-capsule",
+   "group": "siddha",
+   "name": "Triphala Capsule",
+   "ta": "திரிபலா கேப்சூல்",
+   "price": 250,
+   "mrp": 300,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-t2uzwmgfju.jpg?w=800&q=80",
+   "cat": "Capsules",
+   "stock": 40,
+   "desc": "Capsules of Triphala – amla, haritaki and bibhitaki. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
+  },
+  {
+   "id": "triphala-choornam",
+   "group": "siddha",
+   "name": "Triphala Choornam",
+   "ta": "திரிபலா சூரணம்",
+   "price": 120,
+   "mrp": 150,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-pcsz776x2h.jpg?w=800&q=80",
+   "cat": "Choornam",
+   "stock": 50,
+   "desc": "Triphala powder in a sealed pouch. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
+  },
+  {
+   "id": "nellikkai-powder",
+   "group": "siddha",
+   "name": "Nellikkai Powder",
+   "ta": "நெல்லிக்காய் பொடி",
+   "price": 120,
+   "mrp": 150,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-malayambakkam-chennai-physiotherapy-centres-t5g4iq6lnw.jpg?w=800&q=80",
+   "cat": "Choornam",
+   "stock": 50,
+   "desc": "Amla (Indian gooseberry) powder in a sealed pouch."
+  },
+  {
+   "id": "navalkottai-powder",
+   "group": "siddha",
+   "name": "Navalkottai Powder",
+   "ta": "நாவல்கொட்டை பொடி",
+   "price": 120,
+   "mrp": 150,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-apzl3h1tl2.jpg?w=800&q=80",
+   "cat": "Choornam",
+   "stock": 50,
+   "desc": "Jamun (naval) seed powder in a sealed pouch. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
+  },
+  {
+   "id": "maruthani-powder",
+   "group": "siddha",
+   "name": "Maruthani Powder",
+   "ta": "மருதாணி பொடி",
+   "price": 100,
+   "mrp": 120,
+   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-8igh4z88uj.jpg?w=800&q=80",
+   "cat": "Choornam",
+   "stock": 50,
+   "desc": "Henna (maruthani) leaf powder for hair and hands."
+  },
+  {
+   "id": "mooligai-dhoopam",
+   "group": "siddha",
+   "name": "Mooligai Dhoopam",
+   "ta": "மூலிகை தூபம்",
+   "price": 150,
+   "mrp": 180,
+   "img": "https://images.unsplash.com/photo-1762541115443-d83816da748c?auto=format&fit=crop&w=800&q=70",
+   "cat": "Dhoopam",
+   "stock": 60,
+   "desc": "Herbal fumigation powder (dhoopam) for the home and pooja room, prepared by Viralli Herbals Pharma."
+  },
+  {
+   "id": "rudraksha-5-mukhi-mala",
+   "group": "spiritual",
+   "name": "5 Mukhi Rudraksha Mala (108 + 1)",
+   "ta": "ஐந்து முக ருத்ராட்ச மாலை",
+   "price": 1200,
+   "mrp": 1500,
+   "img": "https://images.unsplash.com/photo-1622993361118-b6365d859ab6?auto=format&fit=crop&w=800&q=70",
+   "cat": "Rudraksha",
+   "stock": 20,
+   "desc": "Panchamukhi rudraksha mala of 108 + 1 beads, offered at the sanctum before dispatch."
+  },
+  {
+   "id": "rudraksha-bracelet",
+   "group": "spiritual",
+   "name": "Rudraksha Bracelet",
+   "ta": "ருத்ராட்ச கைக்காப்பு",
+   "price": 450,
+   "mrp": 550,
+   "img": "https://images.unsplash.com/photo-1622993361118-b6365d859ab6?auto=format&fit=crop&w=800&q=70",
+   "cat": "Rudraksha",
+   "stock": 30,
+   "desc": "Five-mukhi rudraksha beads on a cotton thread for daily wear."
+  },
+  {
+   "id": "navapashana-vel",
+   "group": "spiritual",
+   "name": "Navapashana Vel (small)",
+   "ta": "நவபாஷாண வேல்",
+   "price": 2500,
+   "mrp": 3000,
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXbolQ0fcp2i9Ugw46BP1JZ5AGa4cT2jj6fqigt7p8r4ivTw8nuDEspm-i9qzT2F4flNbmoEDXoACLLUtKoegfP9bOT9PGYqtDzgdYCUSXG3DqPTGdcsJOGJZv4F6Wbj2kez9BJZuDJRxl=w1600",
+   "cat": "Navapashana",
+   "stock": 10,
+   "desc": "A small Vel for the home altar, blessed at Sri Navapasana Raja Murugan sannidhi. (Sample item – confirm details with the temple.)"
+  },
+  {
+   "id": "navapashana-pendant",
+   "group": "spiritual",
+   "name": "Navapashana Murugan Pendant",
+   "ta": "நவபாஷாண முருகன் டாலர்",
+   "price": 1800,
+   "mrp": 2200,
+   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLcZvoC4Hu1GZSj0XCVvaKfOR2582KGT7QrnaZgtdGMVOCVklWVqcwi-dpFrDiYCnVfY9n_x2gmjAqdAYe6ZXAYxJp5m7FhugEjZS96PPee0MXPZOM3rASiUJ9b20jpsRqAwsJ4=w1600",
+   "cat": "Navapashana",
+   "stock": 15,
+   "desc": "Pendant blessed at the Navapashana Murugan sannidhi. (Sample item – confirm details with the temple.)"
+  },
+  {
+   "id": "thiruneer",
+   "group": "spiritual",
+   "name": "Vibhuti / Thiruneer (100 g)",
+   "ta": "விபூதி / திருநீறு",
+   "price": 80,
+   "mrp": 100,
+   "img": "https://placehold.co/400x400/5f1712/f6c453?text=Thiruneer&font=playfair-display",
+   "cat": "Vibhuti",
+   "stock": 200,
+   "desc": "Sacred ash from the temple abhishekam, packed fresh."
+  }
+ ],
+ "PRASADAM": [
+  {
+   "id": "p-full",
+   "name": "Full Prasadam Kit",
+   "price": 499,
+   "items": "Vibhuti, kumkum, raksha, dry fruit prasadam, photo of deity"
+  },
+  {
+   "id": "p-mini",
+   "name": "Mini Prasadam",
+   "price": 199,
+   "items": "Vibhuti, kumkum, raksha"
+  },
+  {
+   "id": "p-laddu",
+   "name": "Laddu Prasadam (4 pcs)",
+   "price": 299,
+   "items": "Ghee laddu prepared in temple kitchen"
+  }
+ ],
+ "DONATIONS": [
+  {
+   "id": "annadhanam",
+   "name": "Annadhanam",
+   "ta": "அன்னதானம்",
+   "raised": 6000,
+   "goal": 200000,
+   "img": "https://images.unsplash.com/photo-1767324672758-d3958e80f6ea?auto=format&fit=crop&w=900&q=70",
+   "desc": "The provider of food is the provider of life. Sponsor meals for devotees."
+  },
+  {
+   "id": "bricks",
+   "name": "Donate Bricks – Temple Construction",
+   "ta": "செங்கல் தானம்",
+   "raised": 15000,
+   "goal": 300000,
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TJojOauZG-LP7QHZxjDGFMSk_DqgBOPAAv11_8HtBk23QCLZRYUOEP0PaSFcXW41X3UUKyHTL29zP0-JeYQv-0ufemYbLj1C-blPXaAP7K4V1DxA1_oVT-_yHmSeAfpT7S6VIwTdDQ4beQ=w1600",
+   "desc": "Each brick you donate becomes part of the temple forever."
+  },
+  {
+   "id": "goshala",
+   "name": "Goshala (Cow Care)",
+   "ta": "கோசாலை",
+   "raised": 42000,
+   "goal": 150000,
+   "img": "https://images.unsplash.com/photo-1546722228-7baeca4bd0b3?auto=format&fit=crop&w=800&q=70",
+   "desc": "Feed and care for the temple cows."
+  },
+  {
+   "id": "education",
+   "name": "Education for Children",
+   "ta": "கல்வி உதவி",
+   "raised": 28000,
+   "goal": 100000,
+   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLceewsFU7FsoBXsbd7BdLG5-g0huN2Ro0VukbSI2KVJp8QexAb7o2gDG0d5lk8mkIHId9xR-Ma1hesNVrOSTI9TwYmeBpSDmkYwjCgeMlyO2qFrsrOjIXvCnLpzW2OIWz0ukmSfQ6mqaO8=w1600",
+   "desc": "Support Swamigal's mission of educating poor children."
+  }
+ ],
+ "MEMBERSHIP": [
+  {
+   "id": "devotee",
+   "name": "Devotee",
+   "price": 1001,
+   "per": "year",
+   "perks": [
+    "Name archana on your birthday",
+    "Monthly newsletter",
+    "5% off all poojas"
+   ]
+  },
+  {
+   "id": "patron",
+   "name": "Patron",
+   "price": 5001,
+   "per": "year",
+   "perks": [
+    "Everything in Devotee",
+    "Pournami archana every month",
+    "Prasadam by post quarterly",
+    "10% off all poojas"
+   ],
+   "best": true
+  },
+  {
+   "id": "trustee",
+   "name": "Honorary Trustee",
+   "price": 25001,
+   "per": "lifetime",
+   "perks": [
+    "Lifetime archana on family nakshatras",
+    "Name on donor wall",
+    "Invitation to Kumbabishekam & festivals",
+    "15% off all poojas"
+   ]
+  }
+ ],
+ "EVENTS": [
+  {
+   "id": "brahmotsavam",
+   "name": "Brahmotsavam 2027",
+   "date": "2027-01-14",
+   "seats": 500,
+   "left": 132,
+   "price": 0,
+   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLcZvoC4Hu1GZSj0XCVvaKfOR2582KGT7QrnaZgtdGMVOCVklWVqcwi-dpFrDiYCnVfY9n_x2gmjAqdAYe6ZXAYxJp5m7FhugEjZS96PPee0MXPZOM3rASiUJ9b20jpsRqAwsJ4=w1600"
+  },
+  {
+   "id": "kumbabishekam",
+   "dakshinai": true,
+   "name": "Maha Kumbabishekam",
+   "date": "2027-03-21",
+   "seats": 1000,
+   "left": 640,
+   "price": 0,
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6LL8tTNFFDPkQQ8c7MfFAs3jDp9_LC0NG74ssNDCpMsuBqgTZ3K2-1pUasJjCqfDt1eD1Og_rTN-Fb-kOqeAMUUyVDPaD5MSKQbhwi8R5eJXDM0wSCdNkCespB3Igh6wEWuFVxg=w1600"
+  },
+  {
+   "id": "lakshmi-homam",
+   "dakshinai": true,
+   "name": "Sri Maha Lakshmi Kubera Homam (Seated)",
+   "date": "2026-12-25",
+   "seats": 108,
+   "left": 9,
+   "price": 2100,
+   "img": "https://images.unsplash.com/photo-1630764883473-e8c2056f0589?auto=format&fit=crop&w=1200&q=70"
+  }
+ ],
+ "LIVE": [
+  {
+   "title": "Sahasra Chandi Maha Yagna – Day 12",
+   "when": "LIVE NOW",
+   "live": true,
+   "img": "https://images.unsplash.com/photo-1630764883473-e8c2056f0589?auto=format&fit=crop&w=1200&q=70"
+  },
+  {
+   "title": "Pradosham Abhishekam",
+   "when": "27 Nov, 4:30 PM",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QsEsXY_TUEVwfyjkRKif6ZlqGqzQxteEjkbfziSFFQekxKjFrzHnLXxis7T3ZGyhB2U1RQwpfPHaNJcitmGcZURrk46YF5XUupsddWubAtaiJQfDkf-mnmOtSmPOAKCDBBAGtkGlqKwgE=w1600"
+  },
+  {
+   "title": "Karthigai Deepam Maha Aarti",
+   "when": "5 Dec, 6:30 PM",
+   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLc7_kf0FMmkwaBVwcb6XEO9jndwhs98ChT6FI8Y7ViDU44Fl9S61DMruoj6cIMfmILwxhE64cA_becpOjtIUXoxJUFZMT7zFrTESCItHcrxI1i88KkfnU8aTw8A_c2gckYmP_2JG6KTAGQ=w1600"
+  }
+ ],
+ "MANTRAS": [
+  {
+   "name": "Shadakshara Mantra (Om Saravanabhava)",
+   "text": "ॐ शरवणभव",
+   "ta": "ஓம் சரவணபவ – முருகப் பெருமானின் ஆறெழுத்து மந்திரம்; பயம் நீக்கி வெற்றி அருளும்.",
+   "dur": "2:10"
+  },
+  {
+   "name": "Skanda Gayatri",
+   "text": "ॐ तत्पुरुषाय विद्महे महासेनाय धीमहि तन्नः स्कन्दः प्रचोदयात्",
+   "ta": "மகாசேனனான கந்தனை தியானிக்கிறோம்; அவன் நம்மை நல்வழியில் நடத்தட்டும்.",
+   "dur": "2:35"
+  },
+  {
+   "name": "Kubera Mantra",
+   "text": "ॐ यक्षाय कुबेराय वैश्रवणाय धनधान्याधिपतये धनधान्यसमृद्धिं मे देहि दापय स्वाहा",
+   "ta": "செல்வத்தின் அதிபதியான குபேரனே, எனக்கு செல்வமும் தானியமும் அருள்வாயாக.",
+   "dur": "3:12"
+  },
+  {
+   "name": "Lakshmi Gayatri",
+   "text": "ॐ महालक्ष्म्यै च विद्महे विष्णुपत्न्यै च धीमहि तन्नो लक्ष्मीः प्रचोदयात्",
+   "ta": "விஷ்ணுவின் துணைவியான மகாலட்சுமியை தியானிக்கிறோம்; அவள் நம்மை வழிநடத்தட்டும்.",
+   "dur": "2:40"
+  },
+  {
+   "name": "Maha Mrityunjaya Mantra",
+   "text": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय मामृतात्",
+   "ta": "மூன்று கண்களுடைய சிவனை வணங்குகிறோம்; மரண பயத்திலிருந்து விடுவித்து அமரத்துவம் அருள்வாயாக.",
+   "dur": "4:05"
+  },
+  {
+   "name": "Durga Saptashati Dhyanam",
+   "text": "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते",
+   "ta": "எல்லா மங்களங்களுக்கும் மங்களமானவளே, நாராயணியே உன்னை வணங்குகிறேன்.",
+   "dur": "1:58"
+  }
+ ],
+ "ARTICLES": [
+  {
+   "id": "sthala-puranam",
+   "title": "Sthala Puranam of Sri Navapasana Raja Murugan Temple",
+   "ta": "ஸ்ரீ நவபாஷாண ராஜ முருகன் கோயில் தல புராணம்",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6LL8tTNFFDPkQQ8c7MfFAs3jDp9_LC0NG74ssNDCpMsuBqgTZ3K2-1pUasJjCqfDt1eD1Og_rTN-Fb-kOqeAMUUyVDPaD5MSKQbhwi8R5eJXDM0wSCdNkCespB3Igh6wEWuFVxg=w1600",
+   "date": "2026-11-10",
+   "read": 6,
+   "excerpt": "The Navapashana Murugan and the Siddhar tradition behind the peedam at North Poonamallee, Chennai."
+  },
+  {
+   "id": "why-pradosham",
+   "title": "Why Pradosham is the Most Powerful Time for Shiva Worship",
+   "ta": "பிரதோஷத்தின் மகிமை",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QsEsXY_TUEVwfyjkRKif6ZlqGqzQxteEjkbfziSFFQekxKjFrzHnLXxis7T3ZGyhB2U1RQwpfPHaNJcitmGcZURrk46YF5XUupsddWubAtaiJQfDkf-mnmOtSmPOAKCDBBAGtkGlqKwgE=w1600",
+   "date": "2026-11-02",
+   "read": 4,
+   "excerpt": "The story of the churning of the ocean, Nandi, and why devotees gather at twilight on the 13th thithi."
+  },
+  {
+   "id": "annadhanam",
+   "title": "Annam Param Brahmam – The Merit of Annadhanam",
+   "ta": "அன்னம் பரம்பிரம்மம்",
+   "img": "https://images.unsplash.com/photo-1767324672758-d3958e80f6ea?auto=format&fit=crop&w=900&q=70",
+   "date": "2026-10-21",
+   "read": 5,
+   "excerpt": "Why the scriptures call food the Supreme Brahman and how annadhanam is practised at the peedam every day."
+  },
+  {
+   "id": "kubera-worship",
+   "title": "How to Worship Lord Kubera at Home",
+   "ta": "வீட்டில் குபேர வழிபாடு",
+   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXbolQ0fcp2i9Ugw46BP1JZ5AGa4cT2jj6fqigt7p8r4ivTw8nuDEspm-i9qzT2F4flNbmoEDXoACLLUtKoegfP9bOT9PGYqtDzgdYCUSXG3DqPTGdcsJOGJZv4F6Wbj2kez9BJZuDJRxl=w1600",
+   "date": "2026-10-05",
+   "read": 7,
+   "excerpt": "Direction, day, lamp and mantra – a simple guide to Kubera pooja on Fridays and Pournami."
+  }
+ ],
+ "REVIEWS": [
+  {
+   "name": "Lakshmi R.",
+   "city": "Chennai",
+   "rating": 5,
+   "pooja": "Kubera Lakshmi Pooja",
+   "text": "Received the video on WhatsApp the same evening and could hear our names clearly in the sankalpam. Prasadam arrived in 3 days."
+  },
+  {
+   "name": "Karthik S.",
+   "city": "Singapore",
+   "rating": 5,
+   "pooja": "Sahasra Chandi Maha Yagna",
+   "text": "Paid in SGD without any issue. Watched the yagna live with my parents. Very genuine service."
+  },
+  {
+   "name": "Meena V.",
+   "city": "Coimbatore",
+   "rating": 5,
+   "pooja": "Pradosham Shiva Abhishekam",
+   "text": "Subscribed for monthly Pradosham archana for my family. Reminders come a day before. Om Namah Shivaya."
+  },
+  {
+   "name": "Arun P.",
+   "city": "Dubai",
+   "rating": 4,
+   "pooja": "Navagraha Shanti Homam",
+   "text": "Booking was simple, did not even need an account. Gothram default option helped as we did not know ours."
+  },
+  {
+   "name": "Revathi K.",
+   "city": "Bengaluru",
+   "rating": 5,
+   "pooja": "Annadhanam with Archana",
+   "text": "Sponsored annadhanam for my daughter's birthday and got photos of the seva. Truly blessed."
+  }
+ ],
+ "FAQS": [
+  [
+   "Do I need an account to book a pooja?",
+   "No. Guest checkout only needs your name, mobile number and an OTP. You can create an account later to save family profiles."
+  ],
+  [
+   "How will I know the pooja was performed?",
+   "A video and photos of the pooja with your sankalpam are sent on WhatsApp. You can also track every stage on the Track Booking page."
+  ],
+  [
+   "I don't know my gothram. What should I select?",
+   "Select \"Shiva Gothram\" – it is the traditional default for devotees who do not know their gothram."
+  ],
+  [
+   "Can I pay from outside India?",
+   "Yes. We accept USD, SGD, MYR and AED through Razorpay International / Stripe, in addition to UPI, cards and netbanking."
+  ],
+  [
+   "When will prasadam reach me?",
+   "Prasadam is dispatched within 2 days after the pooja. You will get a courier tracking number on WhatsApp and SMS."
+  ],
+  [
+   "Can I cancel a booking?",
+   "Bookings can be cancelled before the booking cutoff date for a full refund. Please see the Refund & Cancellation Policy."
+  ],
+  [
+   "Is this an authorised temple website?",
+   "Yes. The temple authorization letter is displayed on every temple page. Payments go directly to the trust account."
+  ]
+ ],
+ "SITE": {
+  "name": "Sri Navapasana Raja Murugan Temple (Siddhar Peedam)",
+  "name_ta": "ஸ்ரீ நவபாஷாண ராஜ முருகன் கோயில் (சித்தர் பீடம்)",
+  "short": "Sri Navapasana Raja Murugan",
+  "short_ta": "ஸ்ரீ நவபாஷாண ராஜ முருகன்",
+  "phone": "+91 88255 56580",
+  "phoneRaw": "918825556580",
+  "email": "info@example.com",
+  "address": "SRD Royal City Annex, 24-25A, Murugan Kovil Street, North Poonamallee, Malayambakkam, Chennai, Tamil Nadu – 600123",
+  "mapUrl": "https://maps.app.goo.gl/RwVYhB1NcP7RzCFEA",
+  "mapEmbed": "https://maps.google.com/maps?q=13.0368352,80.0909403&z=16&output=embed",
+  "youtube": ""
+ },
+ "HOSPITAL": {
+  "name": "Viralli Herbal Hospital",
+  "ta": "விரல்லி மூலிகை மருத்துவமனை",
+  "timings": "Mon – Sat · 9:00 AM – 1:00 PM, 4:00 – 8:00 PM",
+  "maxPerDay": 5,
+  "closedDays": [
+   0
+  ],
+  "bookAheadDays": 60,
+  "slots": [
+   "9:00 AM",
+   "10:00 AM",
+   "11:00 AM",
+   "12:00 PM",
+   "4:00 PM",
+   "5:00 PM",
+   "6:00 PM",
+   "7:00 PM"
+  ],
+  "units": [
+   {
+    "id": "pharma",
+    "name": "Viralli Herbal Pharma",
+    "ta": "விரல்லி ஹெர்பல் பார்மா",
+    "icon": "leaf",
+    "img": "pharma",
+    "desc": "Manufacturer of Siddha and herbal medicines – lehyam, capsules, choornam, oils and herbal ghee – prepared in-house.",
+    "link": [
+     "Shop Siddha products",
+     "/shop#siddha"
+    ]
+   },
+   {
+    "id": "siddha",
+    "name": "Viralli Siddha",
+    "ta": "விரல்லி சித்தா",
+    "icon": "sparkle",
+    "img": "doctor",
+    "desc": "Traditional Siddha consultation with Naadi (pulse) diagnosis, herbal medicines and Siddha therapies.",
+    "link": [
+     "See Siddha treatments",
+     "#siddha"
+    ]
+   },
+   {
+    "id": "physio",
+    "name": "Physio",
+    "ta": "பிசியோதெரபி",
+    "icon": "users",
+    "img": "physio",
+    "desc": "Physiotherapy and rehabilitation for back, neck, joint and nerve-related pain, alongside Siddha care.",
+    "link": [
+     "See physiotherapy",
+     "#physio"
+    ]
+   }
+  ],
+  "siddha": [
+   [
+    "Naadi (pulse) consultation",
+    "நாடி பரிசோதனை",
+    "Siddha diagnosis through the pulse, followed by a personal treatment and diet plan."
+   ],
+   [
+    "Varmam therapy",
+    "வர்மம்",
+    "Traditional pressure-point therapy of the Siddha system."
+   ],
+   [
+    "Thokkanam",
+    "தொக்கணம்",
+    "Siddha therapeutic massage with medicated oils."
+   ],
+   [
+    "Herbal medicines",
+    "மூலிகை மருந்துகள்",
+    "Lehyam, choornam, capsules and oils from Viralli Herbal Pharma."
+   ],
+   [
+    "Joint & skin care",
+    "மூட்டு, தோல் பராமரிப்பு",
+    "Siddha care for joint pain, skin conditions and lifestyle problems."
+   ],
+   [
+    "Lifestyle & diet guidance",
+    "உணவு முறை",
+    "Seasonal diet and daily routine advice according to Siddha principles."
+   ]
+  ],
+  "moolaValarchi": {
+   "title": "Brain Development – Moola Valarchi",
+   "ta": "மூளை வளர்ச்சி – குழந்தைகள் நலம்",
+   "desc": "Supportive Siddha care for children with developmental and neurological conditions, given alongside the child's paediatrician and therapists.",
+   "areas": [
+    "Speech and language delay",
+    "Attention and learning difficulties",
+    "Developmental delay",
+    "Muscle tone and movement difficulties",
+    "Sleep and behaviour support"
+   ]
+  },
+  "general": [
+   [
+    "Fever, cold & infections",
+    "Consultation and treatment for common illnesses"
+   ],
+   [
+    "BP & sugar check",
+    "Regular monitoring and lifestyle advice"
+   ],
+   [
+    "Digestive problems",
+    "Acidity, constipation and appetite issues"
+   ],
+   [
+    "Skin & allergy",
+    "Rashes, itching and seasonal allergies"
+   ],
+   [
+    "Women's health",
+    "Menstrual and post-delivery care"
+   ],
+   [
+    "Elderly care",
+    "Joint pain, weakness and routine check-ups"
+   ]
+  ],
+  "physio": [
+   [
+    "Back & neck pain",
+    "PIVD / disc prolapse, spondylosis"
+   ],
+   [
+    "Joint pain",
+    "Knee, shoulder, frozen shoulder"
+   ],
+   [
+    "Nerve & stroke rehab",
+    "Paralysis and balance recovery"
+   ],
+   [
+    "Sports & injury rehab",
+    "Sprains, post-fracture stiffness"
+   ],
+   [
+    "Post-surgery rehab",
+    "After knee / spine surgery"
+   ],
+   [
+    "Posture & ergonomics",
+    "Exercises for desk workers"
+   ]
+  ]
+ },
+ "DAKSHINAI": {
+  "name": "Yagam Prasadam & Dakshinai",
+  "ta": "யாக பிரசாதம் & தட்சிணை",
+  "items": [
+   "Rudraksha mala",
+   "Thiruneer (vibhuti)",
+   "Yagam prasadam & raksha"
+  ]
+ }
+}
