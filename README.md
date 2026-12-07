@@ -1,6 +1,6 @@
 # backend-Sri-Raja-Kuberar
 
-Django API for the Sri Navapasana Raja Murugan Temple website · version **1.1.1** (see `VERSION`, `CHANGELOG.md`)
+Django API for the Sri Navapasana Raja Murugan Temple website · version **1.1.2** (see `VERSION`, `CHANGELOG.md`)
 
 Django 5.2 + SQLite. Stores the website content and everything devotees do on the site
 (bookings, orders, donations, subscriptions, hospital appointments, darshan tickets, event
@@ -77,7 +77,8 @@ session, or staff.
 - The first deploy creates `DEPLOY_PATH/.env` (random secret key, `DJANGO_DEBUG=0`, `DJANGO_BEHIND_PROXY=1`,
   `RK_DEMO_OTP`, `RK_STAFF_MOBILES`) and loads the website content into the empty database.
   Edit `.env` on the server to change these, then re-run the workflow.
-- The server needs Python 3.10+ (with venv), Node.js (for PM2) and rsync. The frontend reaches the backend
+- The server needs Python 3.10+ and rsync. Without Node.js/PM2, gunicorn runs in the background on its own
+  (`gunicorn.pid`, logs in `logs/`). The frontend reaches the backend
   through its `BACKEND_URL` (default `http://127.0.0.1:8000`), so both should run on the same server.
 
 Create a Django admin login on the server once:

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.2 – 2026-12-07
+
+- Deploy works without Node.js/PM2 on the server: gunicorn then runs in the background on its own
+  (`gunicorn.pid`, logs in `logs/`) and is restarted by the next deploy when something changed.
+
 ## 1.1.1 – 2026-12-07
 
 - Deploy works on servers without `python3-venv` (no sudo needed): the virtualenv is created without pip and

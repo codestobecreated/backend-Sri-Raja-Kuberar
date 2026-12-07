@@ -7,7 +7,7 @@
 # Runs when a version tag (v*) is pushed, or by hand from the Actions tab.
 # Repository secrets: SSH_HOST, SSH_USER, SSH_PRIVATE_KEY, DEPLOY_PATH
 # Optional repository variables: SSH_PORT (22), BACKEND_PORT (8000 – the frontend's BACKEND_URL points here)
-# The server needs Python 3.10+, Node.js (for PM2) and rsync.
+# The server needs Python 3.10+ and rsync. With Node.js, PM2 runs gunicorn; without it gunicorn runs on its own.
 #
 # First deploy: creates DEPLOY_PATH/.env (secret key, DEBUG off …), the virtualenv, the database, and loads
 # the website content. Edit .env on the server for RK_STAFF_MOBILES, RK_DEMO_OTP …, then re-run the workflow.
@@ -137,19 +137,38 @@ jobs:
           HAS=\$(.venv/bin/python manage.py shell -c 'from temple.models import CatalogItem; print(CatalogItem.objects.exists())' 2>/dev/null | tail -n 1)
           if [ "\$HAS" = "False" ]; then .venv/bin/python manage.py seed_catalog; fi
 
-          if ! command -v pm2 >/dev/null; then
-            if ! command -v node >/dev/null; then
-              echo "::error::PM2 needs Node.js, which was not found on the server. Install Node.js (for example: nvm install 22), then re-run this workflow."; exit 1
-            fi
+          if ! command -v pm2 >/dev/null && command -v node >/dev/null; then
             echo "PM2 not found – installing it"
-            npm install -g pm2 || { echo "::error::Could not install PM2 on the server. Run 'sudo npm install -g pm2' there, then re-run this workflow."; exit 1; }
+            npm install -g pm2 || echo "Could not install PM2 – gunicorn will run on its own"
           fi
-          if [ "\$CHANGED" -gt 0 ] || [ "\$REMOVED" -gt 0 ] || ! pm2 describe sri-raja-kuberar-backend >/dev/null 2>&1; then
-            pm2 delete sri-raja-kuberar-backend >/dev/null 2>&1 || true
-            pm2 start ecosystem.config.js
-            pm2 save
+          RESTART=0
+          if [ "\$CHANGED" -gt 0 ] || [ "\$REMOVED" -gt 0 ]; then RESTART=1; fi
+          if command -v pm2 >/dev/null; then
+            # PM2 keeps gunicorn running and restarts it if it stops
+            if [ "\$RESTART" = 1 ] || ! pm2 describe sri-raja-kuberar-backend >/dev/null 2>&1; then
+              pm2 delete sri-raja-kuberar-backend >/dev/null 2>&1 || true
+              pm2 start ecosystem.config.js
+              pm2 save
+            else
+              echo "Nothing changed – the backend keeps running as it is."
+            fi
           else
-            echo "Nothing changed – the backend keeps running as it is."
+            # no Node.js/PM2 for this user: gunicorn runs in the background itself (pid in gunicorn.pid, logs in logs/)
+            mkdir -p logs
+            RUNNING=0
+            if [ -f gunicorn.pid ] && kill -0 "\$(cat gunicorn.pid)" 2>/dev/null; then RUNNING=1; fi
+            if [ "\$RESTART" = 1 ] || [ "\$RUNNING" = 0 ]; then
+              if [ "\$RUNNING" = 1 ]; then
+                kill -TERM "\$(cat gunicorn.pid)"
+                for i in \$(seq 1 30); do kill -0 "\$(cat gunicorn.pid)" 2>/dev/null || break; sleep 1; done
+              fi
+              .venv/bin/gunicorn config.wsgi:application --chdir '$DEPLOY_PATH' --bind 127.0.0.1:$BACKEND_PORT \
+                --workers 2 --timeout 60 --daemon --pid gunicorn.pid \
+                --access-logfile logs/access.log --error-logfile logs/error.log
+              echo "gunicorn started on 127.0.0.1:$BACKEND_PORT (without PM2)"
+            else
+              echo "Nothing changed – the backend keeps running as it is."
+            fi
           fi
           REMOTE
 
@@ -162,6 +181,6 @@ jobs:
           URL=http://127.0.0.1:$BACKEND_PORT/api/health
           if command -v curl >/dev/null; then curl -fsS "\$URL" && echo && exit 0
           elif command -v wget >/dev/null; then wget -q -O - "\$URL" && echo && exit 0; fi
-          echo "::error::The backend does not answer on \$URL. Check 'pm2 logs sri-raja-kuberar-backend' on the server."
+          echo "::error::The backend does not answer on \$URL. Check 'pm2 logs sri-raja-kuberar-backend' (or logs/error.log in DEPLOY_PATH) on the server."
           exit 1
           REMOTE
