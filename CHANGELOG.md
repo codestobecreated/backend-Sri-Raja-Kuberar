@@ -4,6 +4,8 @@
 
 - Deploy works without Node.js/PM2 on the server: gunicorn then runs in the background on its own
   (`gunicorn.pid`, logs in `logs/`) and is restarted by the next deploy when something changed.
+- Django admin (`/admin/`) has its styles on the server: WhiteNoise serves the static files, which the deploy
+  collects with `collectstatic`.
 
 ## 1.1.1 – 2026-12-07
 

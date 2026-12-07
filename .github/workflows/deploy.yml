@@ -133,6 +133,8 @@ jobs:
           fi
 
           .venv/bin/python manage.py migrate --noinput
+          # CSS/JS of the Django admin, served by WhiteNoise
+          .venv/bin/python manage.py collectstatic --noinput -v 0
           # website content: loaded only into an empty database, so edits made in Django admin stay
           HAS=\$(.venv/bin/python manage.py shell -c 'from temple.models import CatalogItem; print(CatalogItem.objects.exists())' 2>/dev/null | tail -n 1)
           if [ "\$HAS" = "False" ]; then .venv/bin/python manage.py seed_catalog; fi
