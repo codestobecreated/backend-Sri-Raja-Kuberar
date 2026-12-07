@@ -16,6 +16,15 @@ from pathlib import Path
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Settings can also come from a `.env` file next to manage.py (KEY=value per line; real environment
+# variables win). The deploy workflow creates one on the server.
+_env = BASE_DIR / '.env'
+if _env.exists():
+    for _line in _env.read_text(encoding='utf-8').splitlines():
+        _key, _sep, _value = _line.strip().partition('=')
+        if _sep and _key and not _key.startswith('#'):
+            os.environ.setdefault(_key.strip(), _value.strip().strip('"').strip("'"))
+
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -137,6 +146,13 @@ CSRF_TRUSTED_ORIGINS = os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', 'http://loc
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 90  # devotees stay signed in for 90 days
 SESSION_COOKIE_NAME = 'rk_session'
 CSRF_COOKIE_NAME = 'csrftoken'
+# On the server Django listens on 127.0.0.1 only and is reached through the Next.js proxy, which passes
+# the site's own host and scheme in X-Forwarded-Host / X-Forwarded-Proto. Trusting them lets the CSRF
+# check accept requests from the live site's address without listing it.
+if os.environ.get('DJANGO_BEHIND_PROXY') == '1':
+    USE_X_FORWARDED_HOST = True
+    SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
+    MIDDLEWARE.insert(0, 'temple.middleware.ProxySchemeMiddleware')
 
 # ---------------------------------------------------------------- Temple settings
 # Fixed OTP for the demo ("1234"). Set RK_DEMO_OTP to an empty value for random OTPs

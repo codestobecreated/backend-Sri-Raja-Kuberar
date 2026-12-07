@@ -1,6 +1,6 @@
 # backend-Sri-Raja-Kuberar
 
-Django API for the Sri Navapasana Raja Murugan Temple website · version **1.0.0** (see `VERSION`, `CHANGELOG.md`)
+Django API for the Sri Navapasana Raja Murugan Temple website · version **1.1.0** (see `VERSION`, `CHANGELOG.md`)
 
 Django 5.2 + SQLite. Stores the website content and everything devotees do on the site
 (bookings, orders, donations, subscriptions, hospital appointments, darshan tickets, event
@@ -50,7 +50,7 @@ Then start the frontend (`cd ..\frontend; npm run dev`) and open http://localhos
 Guests can create records; a record can then only be changed by its devotee, the same browser
 session, or staff.
 
-## Settings (environment variables)
+## Settings (environment variables, or a `.env` file next to `manage.py`)
 
 | Variable | Default | |
 |---|---|---|
@@ -59,7 +59,32 @@ session, or staff.
 | `DJANGO_SECRET_KEY` | dev key | **Set in production** |
 | `DJANGO_DEBUG` | `1` | `0` in production |
 | `DJANGO_ALLOWED_HOSTS` | `localhost,127.0.0.1` | |
+| `DJANGO_BEHIND_PROXY` | `0` | `1` on the server: trust the frontend proxy's X-Forwarded-Host/-Proto (CSRF accepts the live site) |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | `http://localhost:5173,http://127.0.0.1:5173` | The frontend's address |
+
+## Deploy
+
+`.github/workflows/deploy.yml` deploys over SSH whenever a version tag is pushed (or by hand:
+**Actions → Deploy → Run workflow**). It uses the repository secrets `SSH_HOST`, `SSH_USER`,
+`SSH_PRIVATE_KEY` and `DEPLOY_PATH`, and optional repository variables `SSH_PORT` (22) and
+`BACKEND_PORT` (8000).
+
+- The code goes **straight into `DEPLOY_PATH`**. Only files whose content changed are written, files the
+  project no longer has are removed (tracked in `.deploy-manifest`), and everything else there –
+  `db.sqlite3`, `.env`, `.venv` – is left alone.
+- PM2 runs gunicorn as `sri-raja-kuberar-backend` on `127.0.0.1:BACKEND_PORT` and is restarted only when
+  something changed. Packages are reinstalled only when `requirements.txt` changes; migrations run every deploy.
+- The first deploy creates `DEPLOY_PATH/.env` (random secret key, `DJANGO_DEBUG=0`, `DJANGO_BEHIND_PROXY=1`,
+  `RK_DEMO_OTP`, `RK_STAFF_MOBILES`) and loads the website content into the empty database.
+  Edit `.env` on the server to change these, then re-run the workflow.
+- The server needs Python 3.10+ (with venv), Node.js (for PM2) and rsync. The frontend reaches the backend
+  through its `BACKEND_URL` (default `http://127.0.0.1:8000`), so both should run on the same server.
+
+Create a Django admin login on the server once:
+`cd DEPLOY_PATH && .venv/bin/python manage.py createsuperuser`
+
+To release: update `CHANGELOG.md` and `VERSION`, commit, then
+`git tag -a vX.Y.Z -m "vX.Y.Z"` and `git push --follow-tags`.
 
 ## Content
 

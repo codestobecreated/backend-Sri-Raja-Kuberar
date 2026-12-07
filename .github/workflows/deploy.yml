@@ -1,0 +1,157 @@
+# Deploys the Django backend to the server over SSH, where PM2 runs it with gunicorn.
+#
+# The code goes straight into DEPLOY_PATH (no release folders). Only files whose content changed are
+# written; files the project no longer has are removed; anything else in DEPLOY_PATH – the database
+# (db.sqlite3), .env, .venv – is left untouched. PM2 is restarted only when something changed.
+#
+# Runs when a version tag (v*) is pushed, or by hand from the Actions tab.
+# Repository secrets: SSH_HOST, SSH_USER, SSH_PRIVATE_KEY, DEPLOY_PATH
+# Optional repository variables: SSH_PORT (22), BACKEND_PORT (8000 – the frontend's BACKEND_URL points here)
+# The server needs Python 3.10+, Node.js (for PM2) and rsync.
+#
+# First deploy: creates DEPLOY_PATH/.env (secret key, DEBUG off …), the virtualenv, the database, and loads
+# the website content. Edit .env on the server for RK_STAFF_MOBILES, RK_DEMO_OTP …, then re-run the workflow.
+name: Deploy
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      SSH_PORT: ${{ vars.SSH_PORT || '22' }}
+      BACKEND_PORT: ${{ vars.BACKEND_PORT || '8000' }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Package
+        run: |
+          mkdir -p release
+          git archive --format=tar HEAD | tar -x -C release
+          rm -rf release/.github
+          cat > release/ecosystem.config.js <<CFG
+          module.exports = { apps: [{ name: 'sri-raja-kuberar-backend', cwd: __dirname,
+            script: __dirname + '/.venv/bin/gunicorn', interpreter: 'none',
+            args: 'config.wsgi:application --bind 127.0.0.1:${BACKEND_PORT} --workers 2 --timeout 60' }] };
+          CFG
+          # list of every file this deploy owns – used on the server to remove files the project no longer has
+          (cd release && find . \( -type f -o -type l \) | sed 's|^\./||' | sort > ../deploy-manifest)
+          mv deploy-manifest release/.deploy-manifest.new
+
+      - name: Set up SSH
+        run: |
+          mkdir -p ~/.ssh
+          echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          ssh-keyscan -p "$SSH_PORT" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+
+      - name: Upload changed files
+        env:
+          TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          SSH="ssh -i $HOME/.ssh/deploy_key -p $SSH_PORT"
+          $SSH "$TARGET" "mkdir -p '$DEPLOY_PATH' && command -v rsync >/dev/null" || {
+            echo "::error::rsync was not found on the server. Install it there (for example: sudo apt install rsync), then re-run this workflow."; exit 1; }
+          # -c: compare file contents, so only files that really changed are written.
+          # No -t/-p/-o/-g: times, permissions and owners of files on the server are left as they are.
+          rsync -rlc --itemize-changes -e "$SSH" release/ "$TARGET:$DEPLOY_PATH/" | tee changes.txt
+          CHANGED=$(awk '/^[<>c][fL]/ && !/\.deploy-manifest\.new$/' changes.txt | wc -l)
+          echo "Files updated: $CHANGED"
+          echo "CHANGED=$CHANGED" >> "$GITHUB_ENV"
+
+      - name: Install, migrate and restart
+        env:
+          TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+          DEPLOY_PATH: ${{ secrets.DEPLOY_PATH }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$TARGET" bash -s <<REMOTE
+          # A plain SSH command doesn't load the login profile, so Node installed with nvm (or in
+          # /usr/local, ~/.local …) isn't on PATH. Load them first.
+          export PATH="\$HOME/.local/bin:\$HOME/.npm-global/bin:/usr/local/bin:\$PATH"
+          for f in /etc/profile "\$HOME/.profile" "\$HOME/.bash_profile"; do [ -f "\$f" ] && . "\$f" >/dev/null 2>&1; done
+          export NVM_DIR="\$HOME/.nvm"; [ -s "\$NVM_DIR/nvm.sh" ] && . "\$NVM_DIR/nvm.sh" >/dev/null 2>&1
+          set -e
+          cd '$DEPLOY_PATH'
+          CHANGED=$CHANGED
+
+          # files the previous deploy put here that the project no longer has
+          REMOVED=0
+          if [ -f .deploy-manifest ]; then
+            comm -23 .deploy-manifest .deploy-manifest.new > .deploy-removed || true
+            while IFS= read -r f; do
+              if [ -n "\$f" ]; then rm -f -- "\$f"; echo "removed \$f"; REMOVED=\$((REMOVED+1)); fi
+            done < .deploy-removed
+            rm -f .deploy-removed
+          fi
+          mv .deploy-manifest.new .deploy-manifest
+
+          # Python 3.10+
+          PY=""
+          for p in python3.13 python3.12 python3.11 python3.10 python3; do
+            if command -v \$p >/dev/null && \$p -c 'import sys; sys.exit(sys.version_info < (3, 10))'; then PY=\$p; break; fi
+          done
+          if [ -z "\$PY" ]; then echo "::error::Python 3.10+ was not found on the server. Install it there, then re-run this workflow."; exit 1; fi
+          echo "Server: \$(uname -sr) · \$(\$PY --version)"
+
+          # settings for the server, created once – edit DEPLOY_PATH/.env on the server to change them
+          if [ ! -f .env ]; then
+            KEY=\$(\$PY -c 'import secrets; print(secrets.token_urlsafe(50))')
+            printf '%s\n' "DJANGO_SECRET_KEY=\$KEY" "DJANGO_DEBUG=0" "DJANGO_ALLOWED_HOSTS=*" "DJANGO_BEHIND_PROXY=1" \
+              "RK_DEMO_OTP=1234" "RK_STAFF_MOBILES=9876543210" > .env
+            chmod 600 .env
+            echo "created .env"
+          fi
+
+          # virtualenv + packages (installed again only when requirements.txt changes)
+          if [ ! -x .venv/bin/python ]; then
+            \$PY -m venv .venv || { rm -rf .venv; echo "::error::Could not create a virtualenv. Install python3-venv on the server (for example: sudo apt install python3-venv), then re-run this workflow."; exit 1; }
+          fi
+          REQ=\$(sha256sum requirements.txt | cut -d' ' -f1)
+          if [ "\$(cat .venv/.requirements 2>/dev/null)" != "\$REQ" ]; then
+            .venv/bin/python -m pip install -q --upgrade pip
+            .venv/bin/python -m pip install -q -r requirements.txt
+            echo "\$REQ" > .venv/.requirements
+            CHANGED=\$((CHANGED+1))
+          fi
+
+          .venv/bin/python manage.py migrate --noinput
+          # website content: loaded only into an empty database, so edits made in Django admin stay
+          HAS=\$(.venv/bin/python manage.py shell -c 'from temple.models import CatalogItem; print(CatalogItem.objects.exists())' 2>/dev/null | tail -n 1)
+          if [ "\$HAS" = "False" ]; then .venv/bin/python manage.py seed_catalog; fi
+
+          if ! command -v pm2 >/dev/null; then
+            if ! command -v node >/dev/null; then
+              echo "::error::PM2 needs Node.js, which was not found on the server. Install Node.js (for example: nvm install 22), then re-run this workflow."; exit 1
+            fi
+            echo "PM2 not found – installing it"
+            npm install -g pm2 || { echo "::error::Could not install PM2 on the server. Run 'sudo npm install -g pm2' there, then re-run this workflow."; exit 1; }
+          fi
+          if [ "\$CHANGED" -gt 0 ] || [ "\$REMOVED" -gt 0 ] || ! pm2 describe sri-raja-kuberar-backend >/dev/null 2>&1; then
+            pm2 delete sri-raja-kuberar-backend >/dev/null 2>&1 || true
+            pm2 start ecosystem.config.js
+            pm2 save
+          else
+            echo "Nothing changed – the backend keeps running as it is."
+          fi
+          REMOTE
+
+      - name: Check the backend answers
+        env:
+          TARGET: ${{ secrets.SSH_USER }}@${{ secrets.SSH_HOST }}
+        run: |
+          ssh -i ~/.ssh/deploy_key -p "$SSH_PORT" "$TARGET" bash -s <<REMOTE
+          sleep 3
+          URL=http://127.0.0.1:$BACKEND_PORT/api/health
+          if command -v curl >/dev/null; then curl -fsS "\$URL" && echo && exit 0
+          elif command -v wget >/dev/null; then wget -q -O - "\$URL" && echo && exit 0; fi
+          echo "::error::The backend does not answer on \$URL. Check 'pm2 logs sri-raja-kuberar-backend' on the server."
+          exit 1
+          REMOTE

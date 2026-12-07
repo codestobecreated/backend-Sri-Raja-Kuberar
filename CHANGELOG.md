@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.1.0 – 2026-12-07
+
+- Deploy workflow (`.github/workflows/deploy.yml`): deploys straight into `DEPLOY_PATH` over SSH, writing only
+  changed files and never touching the database, `.env` or `.venv`; gunicorn under PM2; migrations each deploy;
+  content loaded on the first deploy.
+- Settings can be read from a `.env` file next to `manage.py`.
+- `DJANGO_BEHIND_PROXY=1`: trusts the Next.js proxy's forwarded host/scheme, so the live site passes the CSRF check.
+- `gunicorn` added to `requirements.txt`.
+
 ## 1.0.0 – 2026-12-05
 
 First release of the Django backend for the Sri Navapasana Raja Murugan Temple website.
