@@ -112,7 +112,17 @@ jobs:
 
           # virtualenv + packages (installed again only when requirements.txt changes)
           if [ ! -x .venv/bin/python ]; then
-            \$PY -m venv .venv || { rm -rf .venv; echo "::error::Could not create a virtualenv. Install python3-venv on the server (for example: sudo apt install python3-venv), then re-run this workflow."; exit 1; }
+            if ! \$PY -m venv .venv >/dev/null 2>&1; then
+              # Debian/Ubuntu without python3-venv: no ensurepip. Make the venv without pip and add pip
+              # with PyPA's official installer – no sudo needed.
+              echo "python3-venv is not installed – creating the virtualenv without pip and installing pip"
+              rm -rf .venv
+              \$PY -m venv --without-pip .venv
+              if command -v curl >/dev/null; then curl -fsSL https://bootstrap.pypa.io/get-pip.py -o .venv/get-pip.py
+              else wget -q -O .venv/get-pip.py https://bootstrap.pypa.io/get-pip.py; fi
+              .venv/bin/python .venv/get-pip.py -q || { rm -rf .venv; echo "::error::Could not set up a virtualenv. Install python3-venv on the server (for example: sudo apt install python3-venv), then re-run this workflow."; exit 1; }
+              rm -f .venv/get-pip.py
+            fi
           fi
           REQ=\$(sha256sum requirements.txt | cut -d' ' -f1)
           if [ "\$(cat .venv/.requirements 2>/dev/null)" != "\$REQ" ]; then

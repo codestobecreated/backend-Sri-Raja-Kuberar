@@ -1,6 +1,6 @@
 # backend-Sri-Raja-Kuberar
 
-Django API for the Sri Navapasana Raja Murugan Temple website · version **1.1.0** (see `VERSION`, `CHANGELOG.md`)
+Django API for the Sri Navapasana Raja Murugan Temple website · version **1.1.1** (see `VERSION`, `CHANGELOG.md`)
 
 Django 5.2 + SQLite. Stores the website content and everything devotees do on the site
 (bookings, orders, donations, subscriptions, hospital appointments, darshan tickets, event

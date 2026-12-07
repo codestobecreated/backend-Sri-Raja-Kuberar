@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1 – 2026-12-07
+
+- Deploy works on servers without `python3-venv` (no sudo needed): the virtualenv is created without pip and
+  pip is added with PyPA's official installer.
+
 ## 1.1.0 – 2026-12-07
 
 - Deploy workflow (`.github/workflows/deploy.yml`): deploys straight into `DEPLOY_PATH` over SSH, writing only
