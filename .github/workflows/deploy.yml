@@ -10,7 +10,7 @@
 # The server needs Python 3.10+ and rsync. With Node.js, PM2 runs gunicorn; without it gunicorn runs on its own.
 #
 # First deploy: creates DEPLOY_PATH/.env (secret key, DEBUG off …), the virtualenv, the database, and loads
-# the website content. Edit .env on the server for RK_STAFF_MOBILES, RK_DEMO_OTP …, then re-run the workflow.
+# the website content. Edit .env on the server for RK_STAFF_MOBILES, then re-run the workflow.
 name: Deploy
 
 on:
@@ -42,7 +42,7 @@ jobs:
             args: 'config.wsgi:application --bind 127.0.0.1:${BACKEND_PORT} --workers 2 --timeout 60' }] };
           CFG
           # list of every file this deploy owns – used on the server to remove files the project no longer has
-          (cd release && find . \( -type f -o -type l \) | sed 's|^\./||' | sort > ../deploy-manifest)
+          (cd release && find . \( -type f -o -type l \) | sed 's|^\./||' | LC_ALL=C sort > ../deploy-manifest)
           mv deploy-manifest release/.deploy-manifest.new
 
       - name: Set up SSH
@@ -85,7 +85,10 @@ jobs:
           # files the previous deploy put here that the project no longer has
           REMOVED=0
           if [ -f .deploy-manifest ]; then
-            comm -23 .deploy-manifest .deploy-manifest.new > .deploy-removed || true
+            # both lists in the same order: sorted differently (the server may use another locale), comm reports files that are still needed
+            LC_ALL=C sort .deploy-manifest > .deploy-old; LC_ALL=C sort .deploy-manifest.new > .deploy-new
+            LC_ALL=C comm -23 .deploy-old .deploy-new > .deploy-removed
+            rm -f .deploy-old .deploy-new
             while IFS= read -r f; do
               if [ -n "\$f" ]; then rm -f -- "\$f"; echo "removed \$f"; REMOVED=\$((REMOVED+1)); fi
             done < .deploy-removed
@@ -105,7 +108,7 @@ jobs:
           if [ ! -f .env ]; then
             KEY=\$(\$PY -c 'import secrets; print(secrets.token_urlsafe(50))')
             printf '%s\n' "DJANGO_SECRET_KEY=\$KEY" "DJANGO_DEBUG=0" "DJANGO_ALLOWED_HOSTS=*" "DJANGO_BEHIND_PROXY=1" \
-              "RK_DEMO_OTP=1234" "RK_STAFF_MOBILES=9876543210" > .env
+              "RK_STAFF_MOBILES=" > .env
             chmod 600 .env
             echo "created .env"
           fi
@@ -130,6 +133,16 @@ jobs:
             .venv/bin/python -m pip install -q -r requirements.txt
             echo "\$REQ" > .venv/.requirements
             CHANGED=\$((CHANGED+1))
+          fi
+
+          # a copy of the database before it is changed; the last 10 are kept in backups/
+          if [ -f db.sqlite3 ]; then
+            mkdir -p backups && chmod 700 backups
+            COPY="backups/db-\$(date +%Y%m%d-%H%M%S).sqlite3"
+            .venv/bin/python -c 'import sqlite3, sys; a = sqlite3.connect("db.sqlite3"); b = sqlite3.connect(sys.argv[1]); a.backup(b); print("integrity:", b.execute("PRAGMA integrity_check").fetchone()[0])' "\$COPY"
+            chmod 600 "\$COPY"
+            echo "database copied to \$COPY"
+            ls -1t backups/db-*.sqlite3 | tail -n +11 | xargs -r rm -f --
           fi
 
           .venv/bin/python manage.py migrate --noinput
@@ -166,10 +179,16 @@ jobs:
               fi
               .venv/bin/gunicorn config.wsgi:application --chdir '$DEPLOY_PATH' --bind 127.0.0.1:$BACKEND_PORT \
                 --workers 2 --timeout 60 --daemon --pid gunicorn.pid \
-                --access-logfile logs/access.log --error-logfile logs/error.log
+                --access-logfile logs/access.log --error-logfile logs/error.log --capture-output
               echo "gunicorn started on 127.0.0.1:$BACKEND_PORT (without PM2)"
             else
               echo "Nothing changed – the backend keeps running as it is."
+            fi
+            # started again after a restart of the server (this user's crontab; other lines in it are kept)
+            if command -v crontab >/dev/null; then
+              { crontab -l 2>/dev/null | grep -v 'temple-backend-start' || true
+                echo "@reboot cd '$DEPLOY_PATH' && rm -f gunicorn.pid && .venv/bin/gunicorn config.wsgi:application --bind 127.0.0.1:$BACKEND_PORT --workers 2 --timeout 60 --daemon --pid gunicorn.pid --access-logfile logs/access.log --error-logfile logs/error.log --capture-output # temple-backend-start"
+              } | crontab - && echo "The backend also starts after a server restart." || echo "::warning::Could not write the crontab: after a server restart the backend must be started by hand."
             fi
           fi
           REMOTE

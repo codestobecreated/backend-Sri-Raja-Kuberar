@@ -1,0 +1,22 @@
+{% extends 'mail/base.html' %}
+{% block body %}
+<h1 style="margin:0 0 14px;font-size:24px;line-height:1.35;color:#781f17;">{% if ta %}வணக்கம்{% if name %} {{ name }}{% endif %}{% else %}Vanakkam{% if name %} {{ name }}{% endif %}{% endif %},</h1>
+{% if ta %}
+<p style="margin:0 0 14px;">எங்களுக்கு எழுதியதற்கு நன்றி. உங்கள் செய்தி கோயில் அலுவலகத்திற்குக் கிடைத்தது.</p>
+<p style="margin:0 0 20px;">{% if mobile %}<b style="white-space:nowrap;">{{ mobile }}</b> என்ற எண்ணிலோ இந்த மின்னஞ்சலிலோ{% else %}இந்த மின்னஞ்சலில்{% endif %} உங்களுக்குப் பதிலளிப்போம்.</p>
+{% else %}
+<p style="margin:0 0 14px;">Thank you for writing to us. Your message has reached the temple office.</p>
+<p style="margin:0 0 20px;">We will reply to you {% if mobile %}on <b style="white-space:nowrap;">{{ mobile }}</b> or {% endif %}at this email address.</p>
+{% endif %}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #efe3cf;margin-bottom:22px;">
+  {% if topic %}<tr><td style="border-top:1px solid #efe3cf;padding:10px 12px 10px 0;width:110px;color:#5e3a2e;">{% if ta %}எதைப் பற்றி{% else %}About{% endif %}</td><td style="border-top:1px solid #efe3cf;padding:10px 0;font-weight:bold;">{{ topic }}</td></tr>{% endif %}
+  <tr><td style="border-top:1px solid #efe3cf;padding:10px 12px 10px 0;width:110px;color:#5e3a2e;">{% if ta %}கிடைத்த நாள்{% else %}Received{% endif %}</td><td style="border-top:1px solid #efe3cf;padding:10px 0;font-weight:bold;">{{ at|date:"d-m-Y, g:i A" }}</td></tr>
+</table>
+<p style="margin:0 0 14px;">{% if ta %}அவசரம் என்றால் அழையுங்கள் அல்லது WhatsApp அனுப்புங்கள்.{% else %}If it is urgent, please call or send a WhatsApp message.{% endif %}</p>
+<p style="margin:0 0 24px;">
+  <a href="https://wa.me/{{ site.phoneRaw }}" style="display:inline-block;margin:0 8px 8px 0;padding:11px 22px;border-radius:999px;background:#0b6b3a;color:#ffffff;font-weight:bold;text-decoration:none;">WhatsApp</a>
+  <a href="tel:+{{ site.phoneRaw }}" style="display:inline-block;margin:0 0 8px;padding:10px 21px;border-radius:999px;border:1px solid #781f17;color:#781f17;font-weight:bold;text-decoration:none;white-space:nowrap;">{{ site.phone }}</a>
+</p>
+<p style="margin:0;font-size:18px;font-weight:bold;color:#781f17;">{% if ta %}முருகன் அருள் முன்னிற்கும்.{% else %}May Lord Murugan bless you and your family.{% endif %}</p>
+{% endblock %}
+{% block foot %}{{ site.address }}<br><br>{% if ta %}எங்கள் இணையதளத்தின் தொடர்புப் படிவத்தில் இந்த மின்னஞ்சல் முகவரி எழுதப்பட்டதால் இது அனுப்பப்பட்டது. நீங்கள் எழுதவில்லை என்றால், இதைப் பொருட்படுத்த வேண்டாம்.{% else %}You received this because this email address was entered in the contact form on our website. If it was not you, please ignore this mail.{% endif %}{% endblock %}

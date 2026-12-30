@@ -1,20 +1,20 @@
 from django.contrib import admin
 
 from .models import (Appointment, Booking, CatalogItem, ContactMessage, DarshanTicket, Devotee, Donation,
-                     EventRegistration, NewsletterSubscriber, OtpCode, ShopOrder, SiteSetting, Subscription)
+                     EventRegistration, Membership, NewsletterSubscriber, OtpCode, ShopOrder, SiteSetting, Subscription)
 
 
 @admin.register(Devotee)
 class DevoteeAdmin(admin.ModelAdmin):
-    list_display = ('mobile', 'name', 'is_staff', 'created_at', 'last_login')
-    list_filter = ('is_staff',)
-    search_fields = ('mobile', 'name')
+    list_display = ('mobile', 'name', 'email', 'mobile_verified', 'is_staff', 'created_at', 'last_login')
+    list_filter = ('is_staff', 'mobile_verified')
+    search_fields = ('mobile', 'name', 'email')
     readonly_fields = ('created_at', 'last_login')
 
 
 @admin.register(OtpCode)
 class OtpCodeAdmin(admin.ModelAdmin):
-    list_display = ('mobile', 'code', 'used', 'attempts', 'created_at')
+    list_display = ('mobile', 'purpose', 'code', 'used', 'attempts', 'created_at')
     search_fields = ('mobile',)
 
 
@@ -27,7 +27,7 @@ class RecordAdmin(admin.ModelAdmin):
     date_hierarchy = 'created_at'
 
 
-for model in (Booking, ShopOrder, Donation, Subscription, Appointment, DarshanTicket, EventRegistration):
+for model in (Booking, ShopOrder, Donation, Subscription, Membership, Appointment, DarshanTicket, EventRegistration):
     admin.site.register(model, RecordAdmin)
 
 
@@ -46,8 +46,9 @@ class SiteSettingAdmin(admin.ModelAdmin):
 
 @admin.register(ContactMessage)
 class ContactMessageAdmin(admin.ModelAdmin):
-    list_display = ('name', 'mobile', 'email', 'subject', 'created_at')
+    list_display = ('name', 'mobile', 'email', 'subject', 'mail', 'created_at')
     search_fields = ('name', 'mobile', 'email', 'message')
+    readonly_fields = ('mail',)
 
 
 @admin.register(NewsletterSubscriber)

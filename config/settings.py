@@ -143,7 +143,7 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # ---------------------------------------------------------------- Frontend connection
 # The Next.js frontend proxies /api/* to this server, so requests come from its origin.
-CSRF_TRUSTED_ORIGINS = os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', 'http://localhost:5173,http://127.0.0.1:5173').split(',')
+CSRF_TRUSTED_ORIGINS = os.environ.get('DJANGO_CSRF_TRUSTED_ORIGINS', 'http://localhost:3000,http://127.0.0.1:3000,http://hospital.localhost:3000').split(',')
 SESSION_COOKIE_AGE = 60 * 60 * 24 * 90  # devotees stay signed in for 90 days
 SESSION_COOKIE_NAME = 'rk_session'
 CSRF_COOKIE_NAME = 'csrftoken'
@@ -156,11 +156,33 @@ if os.environ.get('DJANGO_BEHIND_PROXY') == '1':
     MIDDLEWARE.insert(0, 'temple.middleware.ProxySchemeMiddleware')
 
 # ---------------------------------------------------------------- Temple settings
-# Fixed OTP for the demo ("1234"). Set RK_DEMO_OTP to an empty value for random OTPs
-# (then connect an SMS / WhatsApp gateway in temple/views.py → otp_send).
-RK_DEMO_OTP = os.environ.get('RK_DEMO_OTP', '1234')
+# Fixed OTP for development ("1234"). It is ignored when DEBUG is off, whatever .env says: these demo values
+# are published in the README, so on a public site they would let anyone sign in as any devotee or as staff.
+RK_DEMO_OTP = os.environ.get('RK_DEMO_OTP', '1234') if DEBUG else ''
+RK_DEMO_STAFF_MOBILE = '9876543210'
 # Mobile numbers (last 10 digits) that may use the website admin panel; more can be marked in Django admin.
-RK_STAFF_MOBILES = [m.strip() for m in os.environ.get('RK_STAFF_MOBILES', '9876543210').split(',') if m.strip()]
+RK_STAFF_MOBILES = [m.strip() for m in os.environ.get('RK_STAFF_MOBILES', RK_DEMO_STAFF_MOBILE if DEBUG else '').split(',')
+                    if m.strip() and (DEBUG or m.strip() != RK_DEMO_STAFF_MOBILE)]
 # Admin-panel keys that are never stored on the server / only sent to staff
 RK_PRIVATE_SETTINGS = ('session',)
 RK_STAFF_SETTINGS = ('log',)
+
+# ---------------------------------------------------------------- Razorpay (payment) and Shiprocket (courier)
+# Each is off until its keys are set. Never put these keys in the frontend or in git.
+RAZORPAY_KEY_ID = os.environ.get('RAZORPAY_KEY_ID', '')
+RAZORPAY_KEY_SECRET = os.environ.get('RAZORPAY_KEY_SECRET', '')
+RAZORPAY_WEBHOOK_SECRET = os.environ.get('RAZORPAY_WEBHOOK_SECRET', '')
+SHIPROCKET_EMAIL = os.environ.get('SHIPROCKET_EMAIL', '')        # the API user, not the login of the Shiprocket panel
+SHIPROCKET_PASSWORD = os.environ.get('SHIPROCKET_PASSWORD', '')
+SHIPROCKET_PICKUP = os.environ.get('SHIPROCKET_PICKUP', 'Primary')  # pickup location name in Shiprocket
+SHIPROCKET_ORDER_EMAIL = os.environ.get('SHIPROCKET_ORDER_EMAIL') or SHIPROCKET_EMAIL  # Shiprocket wants one per order
+SHIPROCKET_WEBHOOK_TOKEN = os.environ.get('SHIPROCKET_WEBHOOK_TOKEN', '')  # typed in at Shiprocket too, so that nobody else can send us a status
+SHIPROCKET_BOX_CM = [float(x) for x in os.environ.get('SHIPROCKET_BOX_CM', '20x15x10').split('x')]
+
+# ---------------------------------------------------------------- Mails about enquiries (temple/mails.py)
+# Off until GMAIL_APP_PASSWORD is set: the 16 letters from Google Account → Security → App passwords, not the Gmail password.
+EMAIL_HOST, EMAIL_PORT, EMAIL_USE_TLS, EMAIL_TIMEOUT = 'smtp.gmail.com', 587, True, 20
+EMAIL_HOST_USER = os.environ.get('GMAIL_ADDRESS') or 'navapasanamurugarkoil@gmail.com'
+EMAIL_HOST_PASSWORD = os.environ.get('GMAIL_APP_PASSWORD', '').replace(' ', '')
+DEFAULT_FROM_EMAIL = f'Sri Navapasana Raja Murugan Temple <{EMAIL_HOST_USER}>'
+ENQUIRY_EMAIL = os.environ.get('ENQUIRY_EMAIL') or EMAIL_HOST_USER  # who gets the alert

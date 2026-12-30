@@ -1,0 +1,33 @@
+{% autoescape off %}{% if ta %}வணக்கம்{% if name %} {{ name }}{% endif %},
+
+எங்களுக்கு எழுதியதற்கு நன்றி. உங்கள் செய்தி கோயில் அலுவலகத்திற்குக் கிடைத்தது.
+{% if mobile %}{{ mobile }} என்ற எண்ணிலோ இந்த மின்னஞ்சலிலோ{% else %}இந்த மின்னஞ்சலில்{% endif %} உங்களுக்குப் பதிலளிப்போம்.
+{% if topic %}
+எதைப் பற்றி: {{ topic }}{% endif %}
+கிடைத்த நாள்: {{ at|date:"d-m-Y, g:i A" }}
+
+அவசரம் என்றால் அழையுங்கள் அல்லது WhatsApp அனுப்புங்கள்: {{ site.phone }}
+
+முருகன் அருள் முன்னிற்கும்.
+
+{{ temple }}
+{{ site.address }}
+
+எங்கள் இணையதளத்தின் தொடர்புப் படிவத்தில் இந்த மின்னஞ்சல் முகவரி எழுதப்பட்டதால் இது அனுப்பப்பட்டது. நீங்கள் எழுதவில்லை என்றால், இதைப் பொருட்படுத்த வேண்டாம்.
+{% else %}Vanakkam{% if name %} {{ name }}{% endif %},
+
+Thank you for writing to us. Your message has reached the temple office.
+We will reply to you {% if mobile %}on {{ mobile }} or {% endif %}at this email address.
+{% if topic %}
+About: {{ topic }}{% endif %}
+Received: {{ at|date:"d-m-Y, g:i A" }}
+
+If it is urgent, please call or send a WhatsApp message: {{ site.phone }}
+
+May Lord Murugan bless you and your family.
+
+{{ temple }}
+{{ site.address }}
+
+You received this because this email address was entered in the contact form on our website. If it was not you, please ignore this mail.
+{% endif %}{% endautoescape %}

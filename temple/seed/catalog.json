@@ -13,7 +13,7 @@
    "time": "07:00 AM",
    "cutoff": "2026-11-28",
    "sankalpam": "Name, Nakshatra & Rasi",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXbolQ0fcp2i9Ugw46BP1JZ5AGa4cT2jj6fqigt7p8r4ivTw8nuDEspm-i9qzT2F4flNbmoEDXoACLLUtKoegfP9bOT9PGYqtDzgdYCUSXG3DqPTGdcsJOGJZv4F6Wbj2kez9BJZuDJRxl=w1600",
+   "img": "/images/temple/murugan-darshan.jpg",
    "rating": 4.9,
    "reviews": 264,
    "booked": 1870,
@@ -142,7 +142,7 @@
    "time": "06:00 PM",
    "cutoff": "2026-12-03",
    "sankalpam": "Name & Nakshatra",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXbolQ0fcp2i9Ugw46BP1JZ5AGa4cT2jj6fqigt7p8r4ivTw8nuDEspm-i9qzT2F4flNbmoEDXoACLLUtKoegfP9bOT9PGYqtDzgdYCUSXG3DqPTGdcsJOGJZv4F6Wbj2kez9BJZuDJRxl=w1600",
+   "img": "/images/pooja/kubera-lakshmi.webp",
    "rating": 4.8,
    "reviews": 528,
    "booked": 5320,
@@ -206,7 +206,7 @@
    "time": "04:30 PM",
    "cutoff": "2026-12-01",
    "sankalpam": "Name, Nakshatra & Gothram",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QsEsXY_TUEVwfyjkRKif6ZlqGqzQxteEjkbfziSFFQekxKjFrzHnLXxis7T3ZGyhB2U1RQwpfPHaNJcitmGcZURrk46YF5XUupsddWubAtaiJQfDkf-mnmOtSmPOAKCDBBAGtkGlqKwgE=w1600",
+   "img": "/images/pooja/pradosham.webp",
    "rating": 4.9,
    "reviews": 401,
    "booked": 3890,
@@ -271,7 +271,7 @@
    "time": "07:00 AM",
    "cutoff": "2026-12-18",
    "sankalpam": "Name, Nakshatra & Rasi",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9SsCib8gPHFy0ihhoea0qglksMGnpiD3yAxiQIiW0i3NZU8_veozZhC44WjBXxwG4I2w4jGd2LqbezJNY9UWaC2FrPZ-zIrxT8kAneV2LiqKLOfH6tqC6yk2sIPK2InASscKCUcDQ=w1600",
+   "img": "/images/pooja/navagraha.webp",
    "rating": 4.7,
    "reviews": 198,
    "booked": 1210,
@@ -335,7 +335,7 @@
    "time": "12:00 PM",
    "cutoff": "2026-12-06",
    "sankalpam": "Name & Nakshatra",
-   "img": "https://images.unsplash.com/photo-1767324672758-d3958e80f6ea?auto=format&fit=crop&w=900&q=70",
+   "img": "/images/pooja/annadhanam.webp",
    "rating": 5,
    "reviews": 145,
    "booked": 980,
@@ -399,7 +399,7 @@
    "time": "07:00 PM",
    "cutoff": "2026-12-05",
    "sankalpam": "Name & Nakshatra",
-   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLc7_kf0FMmkwaBVwcb6XEO9jndwhs98ChT6FI8Y7ViDU44Fl9S61DMruoj6cIMfmILwxhE64cA_becpOjtIUXoxJUFZMT7zFrTESCItHcrxI1i88KkfnU8aTw8A_c2gckYmP_2JG6KTAGQ=w1600",
+   "img": "/images/pooja/deepam.webp",
    "rating": 4.8,
    "reviews": 88,
    "booked": 620,
@@ -452,78 +452,6 @@
    "about": "The Maha Deepa Aarti is offered with ghee lamps and camphor while your names are recited before the deity."
   },
   {
-   "id": "special-darshan",
-   "daily": true,
-   "capacity": 30,
-   "times": [
-    "7:00 AM",
-    "10:00 AM",
-    "5:00 PM",
-    "7:00 PM"
-   ],
-   "name": "Special Darshan (VIP)",
-   "name_ta": "சிறப்பு தரிசனம்",
-   "temple": "poonamallee",
-   "deity": "Murugan",
-   "category": "darshan",
-   "tagline": "Priority darshan with prasadam for devotees visiting in person",
-   "date": "2026-12-01",
-   "time": "Daily slots",
-   "cutoff": "2026-12-31",
-   "sankalpam": "Name",
-   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLd4J8ZlFljhzh5LWTzY7IlA7Sk4kDkWeSm3mI6PGEFdWtbW9fJNd9x9NX6zGcDBrPJxTjFJbkQnj_QGKx-lthDq1L556wBjyJj2AbHzpZK1cRx1Ej9YIhRnkHJbwN-v5EqdqQ4F3xaeSIw=w1600",
-   "rating": 4.6,
-   "reviews": 75,
-   "booked": 1430,
-   "pkgs": [
-    {
-     "id": "family",
-     "name": "Family",
-     "name_ta": "குடும்பம்",
-     "persons": 5,
-     "price": 1000,
-     "mrp": 1200
-    },
-    {
-     "id": "pair",
-     "name": "Pair",
-     "name_ta": "தம்பதி",
-     "persons": 2,
-     "price": 500,
-     "mrp": 600
-    },
-    {
-     "id": "single",
-     "name": "Single",
-     "name_ta": "தனி நபர்",
-     "persons": 1,
-     "price": 250,
-     "mrp": 300
-    }
-   ],
-   "priest": 1,
-   "live": false,
-   "benefits": [
-    [
-     "Priority",
-     "Short queue"
-    ],
-    [
-     "Prasadam",
-     "Special prasadam"
-    ],
-    [
-     "Archana",
-     "Name archana"
-    ],
-    [
-     "Peace",
-     "Unhurried darshan"
-    ]
-   ],
-   "about": "Book a time slot and receive a QR ticket. Show the QR at the entrance for priority darshan."
-  },
-  {
    "id": "kanakadhara-homam",
    "yagam": true,
    "name": "Kanakadhara Homam",
@@ -536,7 +464,7 @@
    "time": "08:00 AM",
    "cutoff": "2026-12-10",
    "sankalpam": "Vedic Archana",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9Q3mMuTFgF3nK5aOiQ2Y92PgwSvN-z5k0bEA57J9GGfCNKocpidhqq0nvGROCk9x13kt1xOiGBsZ8YAorcROGf96k2wsvEfTQjI6a6ve_Tanig7AFbx6UDeQbE1wvRgIzlk0-RGKXguEPaI=w1600",
+   "img": "/images/pooja/homam.webp",
    "rating": 4.8,
    "reviews": 156,
    "booked": 870,
@@ -595,18 +523,24 @@
    "name": "Sri Navapasana Raja Murugan Temple",
    "name_ta": "ஸ்ரீ நவபாஷாண ராஜ முருகன் கோயில்",
    "city": "Poonamallee, Chennai",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6LL8tTNFFDPkQQ8c7MfFAs3jDp9_LC0NG74ssNDCpMsuBqgTZ3K2-1pUasJjCqfDt1eD1Og_rTN-Fb-kOqeAMUUyVDPaD5MSKQbhwi8R5eJXDM0wSCdNkCespB3Igh6wEWuFVxg=w1600",
+   "city_ta": "பூந்தமல்லி, சென்னை",
+   "img": "/images/temple/gopuram.jpg",
    "deity": "Murugan",
-   "history": "Sri Navapasana Raja Murugan Temple is a Siddhar Peedam on Murugan Kovil Street, North Poonamallee, Chennai. Lord Murugan is worshipped here in the Navapashanam tradition of the Siddhars – a sacred compound of nine minerals. Daily abhishekam, Sashti and Kiruthigai poojas and Annadhanam are performed for devotees."
+   "deity_ta": "முருகப்பெருமான்",
+   "history": "Sri Navapasana Raja Murugan Temple is a Siddhar Peedam on Murugan Kovil Street, North Poonamallee, Chennai. Lord Murugan is worshipped here in the Navapashanam tradition of the Siddhars – a sacred compound of nine minerals. Daily abhishekam, Sashti and Kiruthigai poojas and Annadhanam are performed for devotees.",
+   "history_ta": "சென்னை வடக்கு பூந்தமல்லி, முருகன் கோவில் தெருவில் உள்ள சித்தர் பீடம் ஸ்ரீ நவபாஷாண ராஜ முருகன் கோயில். ஒன்பது கனிமங்களின் புனிதச் சேர்க்கையான நவபாஷாணத்தின் சித்தர் மரபில் இங்கு முருகப்பெருமான் வழிபடப்படுகிறார். தினசரி அபிஷேகம், சஷ்டி, கிருத்திகை பூஜைகள், அன்னதானம் ஆகியவை பக்தர்களுக்காக நடைபெறுகின்றன."
   },
   {
    "id": "varahi-salem",
    "name": "Sri Aadhi Varahi Temple",
    "name_ta": "ஸ்ரீ ஆதி வாராஹி கோயில்",
    "city": "Salem",
-   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLc4Yl_YBPAmHw_888jPwA43MVJa13ymst8iwm17n0UfPfrbxwlo-lTIhSkiF1SHLFUxZ9y_XnhrX8LTicN5vft2rg3DAgQNV8wQKfcogULcHSSVTPsZ_i9VBpIe7YELz_t586qInQ=w1600",
+   "city_ta": "சேலம்",
+   "img": "/images/temple/varahi.webp",
    "deity": "Varahi",
-   "history": "A powerful shrine of Goddess Varahi near Vazhapadi, Salem, known for continuous yagnas and Chandi homams performed by experienced Vedic priests."
+   "deity_ta": "வாராஹி அம்மன்",
+   "history": "A powerful shrine of Goddess Varahi near Vazhapadi, Salem, known for continuous yagnas and Chandi homams performed by experienced Vedic priests.",
+   "history_ta": "சேலம் வாழப்பாடி அருகில் உள்ள சக்தி வாய்ந்த வாராஹி அம்மன் சன்னதி. அனுபவமுள்ள வேத அர்ச்சகர்கள் நடத்தும் தொடர் யாகங்களுக்கும் சண்டி ஹோமங்களுக்கும் பெயர் பெற்றது."
   }
  ],
  "PRIESTS": [
@@ -635,40 +569,45 @@
    "name": "Pradosham Archana",
    "ta": "பிரதோஷ அர்ச்சனை",
    "per": "Twice a month",
+   "per_ta": "மாதம் இருமுறை",
    "price": 251,
-   "icon": "<iconify-icon icon=game-icons:trident></iconify-icon>"
+   "icon": "game-icons:trident"
   },
   {
    "id": "pournami",
    "name": "Pournami Archana",
    "ta": "பௌர்ணமி அர்ச்சனை",
-   "per": "Monthly",
+   "per": "Once a month",
+   "per_ta": "மாதம் ஒருமுறை",
    "price": 151,
-   "icon": "<iconify-icon icon=mdi:moon-full></iconify-icon>"
+   "icon": "mdi:moon-full"
   },
   {
    "id": "sashti",
    "name": "Sashti Archana",
    "ta": "சஷ்டி அர்ச்சனை",
    "per": "Twice a month",
+   "per_ta": "மாதம் இருமுறை",
    "price": 201,
-   "icon": "<iconify-icon icon=lucide:feather></iconify-icon>"
+   "icon": "lucide:feather"
   },
   {
    "id": "amavasai",
    "name": "Amavasai Tharpanam",
    "ta": "அமாவாசை தர்ப்பணம்",
-   "per": "Monthly",
+   "per": "Once a month",
+   "per_ta": "மாதம் ஒருமுறை",
    "price": 301,
-   "icon": "<iconify-icon icon=mdi:moon-new></iconify-icon>"
+   "icon": "mdi:moon-new"
   },
   {
    "id": "all",
    "name": "All Four – Complete",
    "ta": "நான்கும் சேர்த்து",
-   "per": "Monthly",
+   "per": "Six times a month",
+   "per_ta": "மாதம் ஆறு முறை",
    "price": 699,
-   "icon": "<iconify-icon icon=lucide:flame></iconify-icon>",
+   "icon": "lucide:flame",
    "best": true
   }
  ],
@@ -692,7 +631,7 @@
    "ta": "கண்டங்கத்திரி லேகியம்",
    "price": 350,
    "mrp": 400,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-ol7q60gf9g.jpg?w=800&q=80",
+   "img": "/images/products/kandankathiri-lehyam.webp",
    "cat": "Lehyam",
    "stock": 30,
    "desc": "Siddha lehyam prepared with Kandankathiri (Solanum xanthocarpum). Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
@@ -704,7 +643,7 @@
    "ta": "பிரசவ லேகியம்",
    "price": 350,
    "mrp": 400,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-malayambakkam-chennai-butter-distributors-bpdkkfwmj8.jpg?w=800&q=80",
+   "img": "/images/products/prasava-lehyam.webp",
    "cat": "Lehyam",
    "stock": 30,
    "desc": "Traditional Siddha lehyam for women after childbirth. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
@@ -716,7 +655,7 @@
    "ta": "என் பெயின் க்யூர் ஆயில்",
    "price": 250,
    "mrp": 300,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-k0yd5un868.jpg?w=800&q=80",
+   "img": "/images/products/n-pain-cure-oil.webp",
    "cat": "Oil",
    "stock": 40,
    "desc": "Herbal oil spray – as printed on the pack: relief from joint pain & body ache. For external use only."
@@ -728,7 +667,7 @@
    "ta": "விரல்லி நெய்",
    "price": 300,
    "mrp": 350,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-3qd0xx6b6x.jpg?w=800&q=80",
+   "img": "/images/products/viralli-ghee.webp",
    "cat": "Ghee",
    "stock": 25,
    "desc": "Pure ghee from Viralli Herbals Pharma."
@@ -740,7 +679,7 @@
    "ta": "கே க்யூர் கேப்சூல்",
    "price": 300,
    "mrp": 350,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-9r1uugdl6e.jpg?w=800&q=80",
+   "img": "/images/products/k-cure-capsule.webp",
    "cat": "Capsules",
    "stock": 40,
    "desc": "Siddha proprietary capsule. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
@@ -752,7 +691,7 @@
    "ta": "விரல்லி லிவ் கேப்சூல்",
    "price": 300,
    "mrp": 350,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-malayambakkam-chennai-physiotherapy-centres-88cntuisji.jpg?w=800&q=80",
+   "img": "/images/products/viralli-liv-capsule.webp",
    "cat": "Capsules",
    "stock": 40,
    "desc": "Siddha herbal capsule for liver care. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
@@ -764,7 +703,7 @@
    "ta": "கழற்சிக்காய் கேப்சூல்",
    "price": 250,
    "mrp": 300,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-apsfv7jniw.jpg?w=800&q=80",
+   "img": "/images/products/kazhacchikkai-capsule.webp",
    "cat": "Capsules",
    "stock": 40,
    "desc": "Capsules made with Kazhacchikkai (Caesalpinia bonduc). Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
@@ -776,7 +715,7 @@
    "ta": "ஆவாரம்பூ கேப்சூல்",
    "price": 250,
    "mrp": 300,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-3jij2i7lxn.jpg?w=800&q=80",
+   "img": "/images/products/avarampoo-capsule.webp",
    "cat": "Capsules",
    "stock": 40,
    "desc": "Capsules made with Avarampoo (Tanner's cassia flower). Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
@@ -788,7 +727,7 @@
    "ta": "திரிபலா கேப்சூல்",
    "price": 250,
    "mrp": 300,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-t2uzwmgfju.jpg?w=800&q=80",
+   "img": "/images/products/triphala-capsule.webp",
    "cat": "Capsules",
    "stock": 40,
    "desc": "Capsules of Triphala – amla, haritaki and bibhitaki. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
@@ -800,7 +739,7 @@
    "ta": "திரிபலா சூரணம்",
    "price": 120,
    "mrp": 150,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-pcsz776x2h.jpg?w=800&q=80",
+   "img": "/images/products/triphala-choornam.webp",
    "cat": "Choornam",
    "stock": 50,
    "desc": "Triphala powder in a sealed pouch. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
@@ -812,7 +751,7 @@
    "ta": "நெல்லிக்காய் பொடி",
    "price": 120,
    "mrp": 150,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-malayambakkam-chennai-physiotherapy-centres-t5g4iq6lnw.jpg?w=800&q=80",
+   "img": "/images/products/nellikkai-powder.webp",
    "cat": "Choornam",
    "stock": 50,
    "desc": "Amla (Indian gooseberry) powder in a sealed pouch."
@@ -824,7 +763,7 @@
    "ta": "நாவல்கொட்டை பொடி",
    "price": 120,
    "mrp": 150,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-apzl3h1tl2.jpg?w=800&q=80",
+   "img": "/images/products/navalkottai-powder.webp",
    "cat": "Choornam",
    "stock": 50,
    "desc": "Jamun (naval) seed powder in a sealed pouch. Traditional Siddha medicine. Use as directed by a qualified Siddha physician."
@@ -836,7 +775,7 @@
    "ta": "மருதாணி பொடி",
    "price": 100,
    "mrp": 120,
-   "img": "https://content.jdmagicbox.com/v2/comp/chennai/b4/044pxx44.xx44.221203033101.s8b4/catalogue/viralli-herbals-pharma-kumaran-nagar-chennai-butter-distributors-8igh4z88uj.jpg?w=800&q=80",
+   "img": "/images/products/maruthani-powder.webp",
    "cat": "Choornam",
    "stock": 50,
    "desc": "Henna (maruthani) leaf powder for hair and hands."
@@ -848,7 +787,7 @@
    "ta": "மூலிகை தூபம்",
    "price": 150,
    "mrp": 180,
-   "img": "https://images.unsplash.com/photo-1762541115443-d83816da748c?auto=format&fit=crop&w=800&q=70",
+   "img": "/images/products/mooligai-dhoopam.webp",
    "cat": "Dhoopam",
    "stock": 60,
    "desc": "Herbal fumigation powder (dhoopam) for the home and pooja room, prepared by Viralli Herbals Pharma."
@@ -884,7 +823,7 @@
    "ta": "நவபாஷாண வேல்",
    "price": 2500,
    "mrp": 3000,
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXbolQ0fcp2i9Ugw46BP1JZ5AGa4cT2jj6fqigt7p8r4ivTw8nuDEspm-i9qzT2F4flNbmoEDXoACLLUtKoegfP9bOT9PGYqtDzgdYCUSXG3DqPTGdcsJOGJZv4F6Wbj2kez9BJZuDJRxl=w1600",
+   "img": "/images/temple/murugan-darshan.jpg",
    "cat": "Navapashana",
    "stock": 10,
    "desc": "A small Vel for the home altar, blessed at Sri Navapasana Raja Murugan sannidhi. (Sample item – confirm details with the temple.)"
@@ -896,7 +835,7 @@
    "ta": "நவபாஷாண முருகன் டாலர்",
    "price": 1800,
    "mrp": 2200,
-   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLcZvoC4Hu1GZSj0XCVvaKfOR2582KGT7QrnaZgtdGMVOCVklWVqcwi-dpFrDiYCnVfY9n_x2gmjAqdAYe6ZXAYxJp5m7FhugEjZS96PPee0MXPZOM3rASiUJ9b20jpsRqAwsJ4=w1600",
+   "img": "/images/temple/golden-vimanam.jpg",
    "cat": "Navapashana",
    "stock": 15,
    "desc": "Pendant blessed at the Navapashana Murugan sannidhi. (Sample item – confirm details with the temple.)"
@@ -918,20 +857,29 @@
   {
    "id": "p-full",
    "name": "Full Prasadam Kit",
+   "ta": "முழு பிரசாதத் தொகுப்பு",
    "price": 499,
-   "items": "Vibhuti, kumkum, raksha, dry fruit prasadam, photo of deity"
+   "img": "/images/products/prasadam-full.webp",
+   "items": "Vibhuti, kumkum, raksha, dry fruit prasadam, photo of deity",
+   "items_ta": "விபூதி, குங்குமம், ரட்சை, உலர் பழ பிரசாதம், சுவாமி படம்"
   },
   {
    "id": "p-mini",
    "name": "Mini Prasadam",
+   "ta": "சிறிய பிரசாதம்",
    "price": 199,
-   "items": "Vibhuti, kumkum, raksha"
+   "img": "/images/products/prasadam-mini.webp",
+   "items": "Vibhuti, kumkum, raksha",
+   "items_ta": "விபூதி, குங்குமம், ரட்சை"
   },
   {
    "id": "p-laddu",
    "name": "Laddu Prasadam (4 pcs)",
+   "ta": "லட்டு பிரசாதம் (4)",
    "price": 299,
-   "items": "Ghee laddu prepared in temple kitchen"
+   "img": "/images/products/prasadam-laddu.webp",
+   "items": "Ghee laddu prepared in temple kitchen",
+   "items_ta": "கோவில் மடப்பள்ளியில் செய்த நெய் லட்டு"
   }
  ],
  "DONATIONS": [
@@ -941,8 +889,9 @@
    "ta": "அன்னதானம்",
    "raised": 6000,
    "goal": 200000,
-   "img": "https://images.unsplash.com/photo-1767324672758-d3958e80f6ea?auto=format&fit=crop&w=900&q=70",
-   "desc": "The provider of food is the provider of life. Sponsor meals for devotees."
+   "img": "/images/pooja/annadhanam.webp",
+   "desc": "The provider of food is the provider of life. Sponsor meals for devotees.",
+   "desc_ta": "உணவு கொடுத்தவர் உயிர் கொடுத்தவர். பக்தர்களுக்கு உணவு வழங்க உதவுங்கள்."
   },
   {
    "id": "bricks",
@@ -950,8 +899,9 @@
    "ta": "செங்கல் தானம்",
    "raised": 15000,
    "goal": 300000,
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9TJojOauZG-LP7QHZxjDGFMSk_DqgBOPAAv11_8HtBk23QCLZRYUOEP0PaSFcXW41X3UUKyHTL29zP0-JeYQv-0ufemYbLj1C-blPXaAP7K4V1DxA1_oVT-_yHmSeAfpT7S6VIwTdDQ4beQ=w1600",
-   "desc": "Each brick you donate becomes part of the temple forever."
+   "img": "/images/donate/bricks.webp",
+   "desc": "Each brick you donate becomes part of the temple forever.",
+   "desc_ta": "நீங்கள் தரும் ஒவ்வொரு செங்கல்லும் என்றென்றும் கோவிலின் ஒரு பகுதியாகும்."
   },
   {
    "id": "goshala",
@@ -959,8 +909,9 @@
    "ta": "கோசாலை",
    "raised": 42000,
    "goal": 150000,
-   "img": "https://images.unsplash.com/photo-1546722228-7baeca4bd0b3?auto=format&fit=crop&w=800&q=70",
-   "desc": "Feed and care for the temple cows."
+   "img": "/images/donate/goshala.webp",
+   "desc": "Feed and care for the temple cows.",
+   "desc_ta": "கோவில் பசுக்களுக்கு உணவும் பராமரிப்பும்."
   },
   {
    "id": "education",
@@ -968,45 +919,69 @@
    "ta": "கல்வி உதவி",
    "raised": 28000,
    "goal": 100000,
-   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLceewsFU7FsoBXsbd7BdLG5-g0huN2Ro0VukbSI2KVJp8QexAb7o2gDG0d5lk8mkIHId9xR-Ma1hesNVrOSTI9TwYmeBpSDmkYwjCgeMlyO2qFrsrOjIXvCnLpzW2OIWz0ukmSfQ6mqaO8=w1600",
-   "desc": "Support Swamigal's mission of educating poor children."
+   "img": "/images/donate/education.webp",
+   "desc": "Support Swamigal's mission of educating poor children.",
+   "desc_ta": "ஏழைக் குழந்தைகளுக்குக் கல்வி அளிக்கும் சுவாமிகளின் பணிக்கு உதவுங்கள்."
   }
  ],
  "MEMBERSHIP": [
   {
    "id": "devotee",
    "name": "Devotee",
+   "ta": "பக்தர்",
    "price": 1001,
    "per": "year",
+   "off": 5,
    "perks": [
     "Name archana on your birthday",
     "Monthly newsletter",
     "5% off all poojas"
+   ],
+   "perks_ta": [
+    "உங்கள் பிறந்தநாளில் உங்கள் பெயரில் அர்ச்சனை",
+    "மாதாந்திர செய்தி மடல்",
+    "அனைத்துப் பூஜைகளுக்கும் 5% தள்ளுபடி"
    ]
   },
   {
    "id": "patron",
    "name": "Patron",
+   "ta": "புரவலர்",
    "price": 5001,
    "per": "year",
+   "off": 10,
    "perks": [
     "Everything in Devotee",
     "Pournami archana every month",
     "Prasadam by post quarterly",
     "10% off all poojas"
    ],
+   "perks_ta": [
+    "பக்தர் திட்டத்தில் உள்ள அனைத்தும்",
+    "ஒவ்வொரு மாதமும் பௌர்ணமி அர்ச்சனை",
+    "மூன்று மாதத்திற்கு ஒருமுறை அஞ்சலில் பிரசாதம்",
+    "அனைத்துப் பூஜைகளுக்கும் 10% தள்ளுபடி"
+   ],
    "best": true
   },
   {
    "id": "trustee",
    "name": "Honorary Trustee",
+   "ta": "கௌரவ அறங்காவலர்",
    "price": 25001,
    "per": "lifetime",
+   "off": 15,
    "perks": [
     "Lifetime archana on family nakshatras",
     "Name on donor wall",
     "Invitation to Kumbabishekam & festivals",
     "15% off all poojas"
+   ],
+   "perks_ta": [
+    "குடும்பத்தினர் நட்சத்திர நாட்களில் வாழ்நாள் அர்ச்சனை",
+    "நன்கொடையாளர் பலகையில் பெயர்",
+    "கும்பாபிஷேகம், திருவிழாக்களுக்கு அழைப்பு",
+    "அனைத்துப் பூஜைகளுக்கும் 15% தள்ளுபடி"
    ]
   }
  ],
@@ -1014,193 +989,360 @@
   {
    "id": "brahmotsavam",
    "name": "Brahmotsavam 2027",
+   "ta": "பிரம்மோற்சவம் 2027",
    "date": "2027-01-14",
    "seats": 500,
    "left": 132,
    "price": 0,
-   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLcZvoC4Hu1GZSj0XCVvaKfOR2582KGT7QrnaZgtdGMVOCVklWVqcwi-dpFrDiYCnVfY9n_x2gmjAqdAYe6ZXAYxJp5m7FhugEjZS96PPee0MXPZOM3rASiUJ9b20jpsRqAwsJ4=w1600"
+   "img": "/images/events/brahmotsavam-ther.webp",
+   "desc": "The great yearly festival of the temple, held for Lord Murugan. Come with your family.",
+   "desc_ta": "முருகப்பெருமானுக்கு ஆண்டுதோறும் நடக்கும் பெருவிழா. குடும்பத்துடன் வாருங்கள்."
   },
   {
    "id": "kumbabishekam",
    "dakshinai": true,
    "name": "Maha Kumbabishekam",
+   "ta": "மகா கும்பாபிஷேகம்",
    "date": "2027-03-21",
    "seats": 1000,
    "left": 640,
    "price": 0,
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6LL8tTNFFDPkQQ8c7MfFAs3jDp9_LC0NG74ssNDCpMsuBqgTZ3K2-1pUasJjCqfDt1eD1Og_rTN-Fb-kOqeAMUUyVDPaD5MSKQbhwi8R5eJXDM0wSCdNkCespB3Igh6wEWuFVxg=w1600"
+   "img": "/images/events/kumbabishekam.webp",
+   "desc": "The consecration of the temple. Holy water from the yagasala is poured over the kalasams of the gopuram.",
+   "desc_ta": "கோவிலின் குடமுழுக்கு. யாகசாலையில் பூஜித்த புனித நீர் கோபுரக் கலசங்களுக்கு ஊற்றப்படும்."
   },
   {
    "id": "lakshmi-homam",
    "dakshinai": true,
    "name": "Sri Maha Lakshmi Kubera Homam (Seated)",
+   "ta": "ஸ்ரீ மகாலட்சுமி குபேர ஹோமம்",
    "date": "2026-12-25",
    "seats": 108,
    "left": 9,
    "price": 2100,
-   "img": "https://images.unsplash.com/photo-1630764883473-e8c2056f0589?auto=format&fit=crop&w=1200&q=70"
+   "img": "/images/pooja/homam.webp",
+   "desc": "Sit at the homam yourself; the sankalpam is made in your name.",
+   "desc_ta": "நீங்களே ஹோமத்தில் அமரலாம்; உங்கள் பெயரில் சங்கல்பம் செய்யப்படும்."
   }
  ],
- "LIVE": [
-  {
-   "title": "Sahasra Chandi Maha Yagna – Day 12",
-   "when": "LIVE NOW",
-   "live": true,
-   "img": "https://images.unsplash.com/photo-1630764883473-e8c2056f0589?auto=format&fit=crop&w=1200&q=70"
-  },
-  {
-   "title": "Pradosham Abhishekam",
-   "when": "27 Nov, 4:30 PM",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QsEsXY_TUEVwfyjkRKif6ZlqGqzQxteEjkbfziSFFQekxKjFrzHnLXxis7T3ZGyhB2U1RQwpfPHaNJcitmGcZURrk46YF5XUupsddWubAtaiJQfDkf-mnmOtSmPOAKCDBBAGtkGlqKwgE=w1600"
-  },
-  {
-   "title": "Karthigai Deepam Maha Aarti",
-   "when": "5 Dec, 6:30 PM",
-   "img": "https://lh3.googleusercontent.com/grass-cs/AABkmLc7_kf0FMmkwaBVwcb6XEO9jndwhs98ChT6FI8Y7ViDU44Fl9S61DMruoj6cIMfmILwxhE64cA_becpOjtIUXoxJUFZMT7zFrTESCItHcrxI1i88KkfnU8aTw8A_c2gckYmP_2JG6KTAGQ=w1600"
-  }
- ],
+ "LIVE": [],
  "MANTRAS": [
   {
-   "name": "Shadakshara Mantra (Om Saravanabhava)",
+   "name": "Om Saravanabhava",
+   "name_ta": "ஓம் சரவணபவ",
+   "deity": "Murugan",
+   "deity_ta": "முருகன்",
    "text": "ॐ शरवणभव",
-   "ta": "ஓம் சரவணபவ – முருகப் பெருமானின் ஆறெழுத்து மந்திரம்; பயம் நீக்கி வெற்றி அருளும்.",
-   "dur": "2:10"
+   "text_ta": "ஓம் சரவணபவ",
+   "roman": "Om Saravanabhava",
+   "meaning": "The six-letter (Shadakshara) mantra of Lord Murugan. It is chanted to remove fear and for victory.",
+   "ta": "முருகப் பெருமானின் ஆறெழுத்து (சடாட்சர) மந்திரம்; பயம் நீங்கவும் வெற்றி பெறவும் ஜபிப்பது."
   },
   {
    "name": "Skanda Gayatri",
+   "name_ta": "ஸ்கந்த காயத்ரி",
+   "deity": "Murugan",
+   "deity_ta": "முருகன்",
    "text": "ॐ तत्पुरुषाय विद्महे महासेनाय धीमहि तन्नः स्कन्दः प्रचोदयात्",
-   "ta": "மகாசேனனான கந்தனை தியானிக்கிறோம்; அவன் நம்மை நல்வழியில் நடத்தட்டும்.",
-   "dur": "2:35"
+   "text_ta": "ஓம் தத்புருஷாய வித்மஹே\nமஹாசேனாய தீமஹி\nதந்நோ ஸ்கந்த ப்ரசோதயாத்",
+   "roman": "Om Tatpurushaya vidmahe\nMahasenaya dheemahi\nTanno Skanda prachodayat",
+   "meaning": "We meditate on Skanda, the great commander. May He guide us on the right path.",
+   "ta": "மகாசேனனான கந்தனை தியானிக்கிறோம்; அவன் நம்மை நல்வழியில் நடத்தட்டும்."
   },
   {
    "name": "Kubera Mantra",
+   "name_ta": "குபேர மந்திரம்",
+   "deity": "Kuberar",
+   "deity_ta": "குபேரர்",
    "text": "ॐ यक्षाय कुबेराय वैश्रवणाय धनधान्याधिपतये धनधान्यसमृद्धिं मे देहि दापय स्वाहा",
-   "ta": "செல்வத்தின் அதிபதியான குபேரனே, எனக்கு செல்வமும் தானியமும் அருள்வாயாக.",
-   "dur": "3:12"
+   "text_ta": "ஓம் யக்ஷாய குபேராய வைஸ்ரவணாய\nதனதான்யாதிபதயே\nதனதான்ய ஸம்ருத்திம் மே\nதேஹி தாபய ஸ்வாஹா",
+   "roman": "Om yakshaya Kuberaya Vaishravanaya\nDhana dhanyadhipataye\nDhana dhanya samriddhim me\nDehi dapaya svaha",
+   "meaning": "Kubera, lord of wealth and grain, grant me plenty of wealth and grain.",
+   "ta": "செல்வத்தின் அதிபதியான குபேரனே, எனக்கு செல்வமும் தானியமும் அருள்வாயாக."
   },
   {
    "name": "Lakshmi Gayatri",
+   "name_ta": "லட்சுமி காயத்ரி",
+   "deity": "Mahalakshmi",
+   "deity_ta": "மகாலட்சுமி",
    "text": "ॐ महालक्ष्म्यै च विद्महे विष्णुपत्न्यै च धीमहि तन्नो लक्ष्मीः प्रचोदयात्",
-   "ta": "விஷ்ணுவின் துணைவியான மகாலட்சுமியை தியானிக்கிறோம்; அவள் நம்மை வழிநடத்தட்டும்.",
-   "dur": "2:40"
+   "text_ta": "ஓம் மஹாலக்ஷ்ம்யை ச வித்மஹே\nவிஷ்ணுபத்ன்யை ச தீமஹி\nதந்நோ லக்ஷ்மீ ப்ரசோதயாத்",
+   "roman": "Om Mahalakshmyai cha vidmahe\nVishnupatnyai cha dheemahi\nTanno Lakshmi prachodayat",
+   "meaning": "We meditate on Mahalakshmi, consort of Vishnu. May She guide us.",
+   "ta": "விஷ்ணுவின் துணைவியான மகாலட்சுமியை தியானிக்கிறோம்; அவள் நம்மை வழிநடத்தட்டும்."
   },
   {
    "name": "Maha Mrityunjaya Mantra",
+   "name_ta": "மகா மிருத்யுஞ்ஜய மந்திரம்",
+   "deity": "Shiva",
+   "deity_ta": "சிவன்",
    "text": "ॐ त्र्यम्बकं यजामहे सुगन्धिं पुष्टिवर्धनम् उर्वारुकमिव बन्धनान् मृत्योर्मुक्षीय मामृतात्",
-   "ta": "மூன்று கண்களுடைய சிவனை வணங்குகிறோம்; மரண பயத்திலிருந்து விடுவித்து அமரத்துவம் அருள்வாயாக.",
-   "dur": "4:05"
+   "text_ta": "ஓம் த்ர்யம்பகம் யஜாமஹே\nஸுகந்திம் புஷ்டிவர்த்தனம்\nஉர்வாருகமிவ பந்தனாந்\nம்ருத்யோர் முக்ஷீய மாம்ருதாத்",
+   "roman": "Om Tryambakam yajamahe\nSugandhim pushtivardhanam\nUrvarukamiva bandhanan\nMrityor mukshiya mamritat",
+   "meaning": "We worship the three-eyed Shiva, fragrant, who nourishes all. As a ripe fruit leaves its stalk, may He free us from death, not from immortality.",
+   "ta": "மூன்று கண்களுடைய சிவனை வணங்குகிறோம்; மரண பயத்திலிருந்து விடுவித்து அமரத்துவம் அருள்வாயாக."
   },
   {
-   "name": "Durga Saptashati Dhyanam",
+   "name": "Durga Sloka (Sarva Mangala Mangalye)",
+   "name_ta": "துர்கா ஸ்லோகம் (ஸர்வ மங்கள மாங்கல்யே)",
+   "deity": "Durga",
+   "deity_ta": "துர்க்கை",
    "text": "सर्वमङ्गलमाङ्गल्ये शिवे सर्वार्थसाधिके शरण्ये त्र्यम्बके गौरि नारायणि नमोऽस्तु ते",
-   "ta": "எல்லா மங்களங்களுக்கும் மங்களமானவளே, நாராயணியே உன்னை வணங்குகிறேன்.",
-   "dur": "1:58"
+   "text_ta": "ஸர்வ மங்கள மாங்கல்யே\nசிவே ஸர்வார்த்த ஸாதிகே\nசரண்யே த்ர்யம்பகே கௌரி\nநாராயணி நமோஸ்து தே",
+   "roman": "Sarva mangala mangalye\nShive sarvartha sadhike\nSharanye Tryambake Gauri\nNarayani namostu te",
+   "meaning": "Goddess Narayani, most auspicious of all, who fulfils every purpose and gives refuge, I bow to You. From the Devi Mahatmyam.",
+   "ta": "எல்லா மங்களங்களுக்கும் மங்களமானவளே, நாராயணியே உன்னை வணங்குகிறேன்."
   }
  ],
  "ARTICLES": [
   {
    "id": "sthala-puranam",
-   "title": "Sthala Puranam of Sri Navapasana Raja Murugan Temple",
-   "ta": "ஸ்ரீ நவபாஷாண ராஜ முருகன் கோயில் தல புராணம்",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9T6LL8tTNFFDPkQQ8c7MfFAs3jDp9_LC0NG74ssNDCpMsuBqgTZ3K2-1pUasJjCqfDt1eD1Og_rTN-Fb-kOqeAMUUyVDPaD5MSKQbhwi8R5eJXDM0wSCdNkCespB3Igh6wEWuFVxg=w1600",
+   "title": "Navapashanam and the Siddhar Tradition",
+   "ta": "நவபாஷாணமும் சித்தர் மரபும்",
+   "img": "/images/temple/gopuram.jpg",
    "date": "2026-11-10",
-   "read": 6,
-   "excerpt": "The Navapashana Murugan and the Siddhar tradition behind the peedam at North Poonamallee, Chennai."
+   "pooja": "sashti-abhishekam",
+   "excerpt": "What Navapashanam is, how it is linked to Siddhar Bhogar and Palani, and how Lord Murugan is worshipped in this tradition.",
+   "excerpt_ta": "நவபாஷாணம் என்றால் என்ன, சித்தர் போகருக்கும் பழனிக்கும் உள்ள தொடர்பு, இந்த மரபில் முருகனை வழிபடும் முறை.",
+   "body": "## Nine substances in one form\nNava means nine, and pashanam is the name of certain strong mineral substances. In the Siddha tradition of the Tamil land, Navapashanam is the binding of nine such substances into one solid form. How it was done was handed down only from teacher to disciple.\n\n## Bhogar and Palani\nTradition says that the Siddhar Bhogar made the image of Lord Dhandayuthapani on the hill of Palani from Navapashanam. His samadhi shrine is inside the Palani temple. Devotees hold the abhishekam of a Navapashana image to be specially sacred, and receive its prasadam with reverence.\n\n## Who the Siddhars were\nThe Siddhars were seekers who joined devotion, yoga and medicine. Tamil tradition counts eighteen of them. Many of them sang of Lord Murugan, who is also honoured as the teacher of the sage Agathiyar.\n\n## Worship at this peedam\nSri Navapasana Raja Murugan Temple is a Siddhar Peedam on Murugan Kovil Street, North Poonamallee, Chennai. Sashti and Kiruthigai are the days most dear to Lord Murugan. On these days:\n- Come after a bath, and fast if your health allows it.\n- Offer milk or flowers for the abhishekam and alangaram.\n- Say Om Saravanabhava 108 times.\n- Read the Kanda Sashti Kavasam in the evening.",
+   "body_ta": "## ஒன்பது பொருட்கள், ஒரே வடிவம்\nநவம் என்றால் ஒன்பது. பாஷாணம் என்பது சில வீரியமான கனிமப் பொருட்களின் பெயர். இப்படிப்பட்ட ஒன்பது பொருட்களை ஒரே திடமான வடிவமாகக் கட்டுவதே சித்தர் மரபில் நவபாஷாணம். இதைச் செய்யும் முறை குருவிடமிருந்து சீடருக்கு மட்டுமே சொல்லித் தரப்பட்டது.\n\n## போகரும் பழனியும்\nபழனி மலையில் உள்ள தண்டாயுதபாணி திருமேனியைப் போகர் சித்தர் நவபாஷாணத்தால் உருவாக்கினார் என்பது மரபு. அவருடைய ஜீவசமாதி பழனி கோவிலுக்குள்ளேயே உள்ளது. நவபாஷாணத் திருமேனிக்குச் செய்யும் அபிஷேகத்தைப் பக்தர்கள் மிகவும் புனிதமாகக் கருதி, அதன் பிரசாதத்தைப் பக்தியோடு பெறுகிறார்கள்.\n\n## சித்தர்கள் யார்?\nபக்தி, யோகம், மருத்துவம் மூன்றையும் இணைத்து வாழ்ந்தவர்கள் சித்தர்கள். தமிழ் மரபு பதினெட்டுச் சித்தர்களைச் சொல்கிறது. அவர்களில் பலர் முருகனைப் பாடியுள்ளனர். அகத்தியருக்கு உபதேசம் செய்த குருவாகவும் முருகன் போற்றப்படுகிறார்.\n\n## இந்தப் பீடத்தில் வழிபாடு\nஸ்ரீ நவபாஷாண ராஜ முருகன் கோயில், சென்னை வடக்கு பூந்தமல்லி, முருகன் கோவில் தெருவில் உள்ள சித்தர் பீடம். சஷ்டியும் கிருத்திகையும் முருகனுக்கு மிகவும் உகந்த நாட்கள். அந்த நாட்களில்:\n- குளித்துவிட்டு வாருங்கள்; உடல்நிலை அனுமதித்தால் விரதம் இருங்கள்.\n- அபிஷேகத்துக்குப் பாலும், அலங்காரத்துக்குப் பூவும் கொடுங்கள்.\n- ஓம் சரவணபவ 108 முறை சொல்லுங்கள்.\n- மாலையில் கந்த சஷ்டி கவசம் படியுங்கள்."
   },
   {
    "id": "why-pradosham",
-   "title": "Why Pradosham is the Most Powerful Time for Shiva Worship",
+   "title": "Why We Worship Shiva at Pradosham",
    "ta": "பிரதோஷத்தின் மகிமை",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QsEsXY_TUEVwfyjkRKif6ZlqGqzQxteEjkbfziSFFQekxKjFrzHnLXxis7T3ZGyhB2U1RQwpfPHaNJcitmGcZURrk46YF5XUupsddWubAtaiJQfDkf-mnmOtSmPOAKCDBBAGtkGlqKwgE=w1600",
+   "img": "/images/pooja/pradosham.webp",
    "date": "2026-11-02",
-   "read": 4,
-   "excerpt": "The story of the churning of the ocean, Nandi, and why devotees gather at twilight on the 13th thithi."
+   "pooja": "pradosham-abhishekam",
+   "excerpt": "The churning of the ocean, the dance between the horns of Nandi, and what to do on a Pradosham evening.",
+   "excerpt_ta": "பாற்கடல் கடைந்த கதை, நந்தியின் கொம்புகளுக்கு நடுவே ஆடிய நடனம், பிரதோஷ மாலையில் செய்ய வேண்டியவை.",
+   "body": "## When it comes\nPradosham is the evening of Thrayodasi, the thirteenth thithi. It comes twice a month, once in the waxing and once in the waning moon. In the temples of Tamil Nadu the worship is usually between 4:30 and 6:00 PM. A Pradosham on a Saturday is called Sani Pradosham and is held to be the greatest.\n\n## The poison and the blue throat\nThe devas and asuras churned the ocean of milk to gain amrita. The serpent Vasuki was their rope. Before the amrita, a terrible poison called Alahalam came up, and no one could stand near it. They ran to Shiva. He took the poison and drank it to save the worlds. Parvathi held His throat, the poison stayed there, and the throat turned blue. So He is called Neelakantar, the one with the blue throat.\n\n## The dance on Nandi\nThe story goes on that on the evening of Thrayodasi, Shiva danced in joy between the horns of Nandi, and all the devas came to see it. That is why Nandi receives abhishekam along with Shiva at Pradosham, and why devotees look at the Lord between Nandi's horns.\n\n## What to do on that evening\n- Fast during the day if your health allows it, or eat simple food.\n- Bring vilvam leaves for Shiva and arugampul grass for Nandi.\n- Offer milk, curd, sandal or tender coconut for the abhishekam.\n- Say Om Namah Shivaya while the abhishekam is performed.\n- Break the fast with prasadam after the deeparadhanai.",
+   "body_ta": "## எப்போது வரும்?\nதிரயோதசி திதி உள்ள மாலை நேரமே பிரதோஷம். வளர்பிறையில் ஒன்று, தேய்பிறையில் ஒன்று என மாதம் இருமுறை வரும். தமிழகக் கோவில்களில் பொதுவாக மாலை 4:30 முதல் 6:00 வரை வழிபாடு நடக்கும். சனிக்கிழமையில் வரும் பிரதோஷம் சனிப் பிரதோஷம்; இது மிகவும் சிறப்பானது.\n\n## ஆலகால விஷமும் நீலகண்டமும்\nஅமிர்தம் பெறுவதற்காகத் தேவர்களும் அசுரர்களும் பாற்கடலைக் கடைந்தார்கள். வாசுகிப் பாம்பே கயிறு. அமிர்தத்துக்கு முன்னால் ஆலகாலம் என்ற கொடிய விஷம் வெளிவந்தது. அனைவரும் சிவனிடம் ஓடினார்கள். உலகைக் காக்க அவர் அந்த விஷத்தை அருந்தினார். பார்வதி அவருடைய கழுத்தைப் பிடிக்க, விஷம் அங்கேயே நின்று கழுத்து நீலமானது. அதனால் அவர் நீலகண்டர் ஆனார்.\n\n## நந்தியின் மேல் நடனம்\nதிரயோதசி மாலையில் நந்தியின் இரு கொம்புகளுக்கு நடுவே சிவன் ஆனந்த நடனம் ஆடினார்; தேவர்கள் அனைவரும் அதைக் காண வந்தார்கள் என்பது ஐதீகம். அதனால்தான் பிரதோஷத்தில் சிவனோடு நந்திக்கும் அபிஷேகம் நடக்கிறது. பக்தர்கள் நந்தியின் கொம்புகளுக்கு நடுவே இறைவனைத் தரிசிக்கிறார்கள்.\n\n## அன்று மாலை என்ன செய்யலாம்?\n- உடல்நிலை அனுமதித்தால் பகலில் விரதம் இருங்கள்; இல்லையென்றால் எளிய உணவு சாப்பிடுங்கள்.\n- சிவனுக்கு வில்வ இலையும் நந்திக்கு அருகம்புல்லும் கொண்டு வாருங்கள்.\n- அபிஷேகத்துக்குப் பால், தயிர், சந்தனம் அல்லது இளநீர் கொடுங்கள்.\n- அபிஷேகம் நடக்கும்போது ஓம் நமசிவாய சொல்லுங்கள்.\n- தீபாராதனைக்குப் பிறகு பிரசாதம் சாப்பிட்டு விரதத்தை முடியுங்கள்."
   },
   {
    "id": "annadhanam",
-   "title": "Annam Param Brahmam – The Merit of Annadhanam",
+   "title": "Annam Param Brahmam: The Merit of Annadhanam",
    "ta": "அன்னம் பரம்பிரம்மம்",
-   "img": "https://images.unsplash.com/photo-1767324672758-d3958e80f6ea?auto=format&fit=crop&w=900&q=70",
+   "img": "/images/pooja/annadhanam.webp",
    "date": "2026-10-21",
-   "read": 5,
-   "excerpt": "Why the scriptures call food the Supreme Brahman and how annadhanam is practised at the peedam every day."
+   "pooja": "annadhanam-archana",
+   "excerpt": "What the Upanishad, Manimekalai and Vallalar say about giving food, and how to give an annadhanam in your family name.",
+   "excerpt_ta": "உணவு கொடுப்பதைப் பற்றி உபநிஷதம், மணிமேகலை, வள்ளலார் சொல்வது என்ன? உங்கள் குடும்பப் பெயரில் அன்னதானம் செய்வது எப்படி?",
+   "body": "## Food is Brahman\nIn the Taittiriya Upanishad the young Bhrigu asks his father what Brahman is. The first thing he understands is this: food is Brahman, because all beings are born from food and live by food. The same Upanishad asks us never to speak ill of food, and to grow plenty of it for all.\n\n## Those who give food give life\nThe Tamil epic Manimekalai says it in one line: உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே. Those who gave food gave life. Manimekalai receives the bowl Amudhasurabhi, which never becomes empty, and uses it to feed the hungry.\n\n## The kitchen of Vallalar\nIn 1867 Vallalar (Ramalinga Adigalar) opened the Sathya Dharma Salai at Vadalur to feed everyone who came hungry, whatever their caste or creed. The stove he lit there still serves food today.\n\n## Giving in your family name\nAny day is good for annadhanam. These are the days most families choose:\n- A birthday or wedding day.\n- The birth star of a child or an elder.\n- Amavasai or the yearly day of someone who has passed away.\n- The day before or after a new beginning, such as a house or a job.\nTell the temple the names and the date. The sankalpam is made in those names, and the food is served to the devotees as prasadam.",
+   "body_ta": "## அன்னமே பிரம்மம்\nதைத்திரீய உபநிஷதத்தில், பிரம்மம் என்றால் என்ன என்று பிருகு தன் தந்தையிடம் கேட்கிறார். அவர் முதலில் உணர்வது இதுதான்: அன்னமே பிரம்மம். ஏனென்றால் எல்லா உயிர்களும் உணவால் பிறந்து, உணவால் வாழ்கின்றன. உணவை ஒருபோதும் இகழாதே, எல்லோருக்கும் போதுமான உணவை உருவாக்கு என்றும் அதே உபநிஷதம் சொல்கிறது.\n\n## உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே\nமணிமேகலைக் காப்பியம் இதை ஒரே வரியில் சொல்கிறது: உண்டி கொடுத்தோர் உயிர் கொடுத்தோரே. எடுக்க எடுக்கக் குறையாத அமுதசுரபி என்ற பாத்திரம் மணிமேகலைக்குக் கிடைக்கிறது. பசித்தவர்களுக்கு உணவளிக்கவே அவள் அதைப் பயன்படுத்துகிறாள்.\n\n## வள்ளலார் ஏற்றிய அடுப்பு\n1867-இல் வள்ளலார் வடலூரில் சத்திய தருமச்சாலையைத் தொடங்கினார். சாதி, மதம் பாராமல் பசியோடு வந்த எல்லோருக்கும் அங்கு உணவு அளிக்கப்பட்டது. அன்று அவர் ஏற்றிய அடுப்பு இன்றும் உணவளித்து வருகிறது.\n\n## உங்கள் குடும்பப் பெயரில் அன்னதானம்\nஅன்னதானத்துக்கு எல்லா நாளும் நல்ல நாளே. பலர் தேர்ந்தெடுக்கும் நாட்கள்:\n- பிறந்தநாள் அல்லது திருமண நாள்.\n- குழந்தை அல்லது பெரியவரின் ஜன்ம நட்சத்திரம்.\n- அமாவாசை அல்லது மறைந்தவரின் திதி நாள்.\n- புது வீடு, புது வேலை போன்ற தொடக்கத்துக்கு முன்போ பின்போ.\nபெயர்களையும் தேதியையும் கோவிலில் சொல்லுங்கள். அந்தப் பெயர்களில் சங்கல்பம் செய்து, பக்தர்களுக்கு உணவு பிரசாதமாக வழங்கப்படும்."
   },
   {
    "id": "kubera-worship",
    "title": "How to Worship Lord Kubera at Home",
    "ta": "வீட்டில் குபேர வழிபாடு",
-   "img": "https://lh3.googleusercontent.com/gps-cs-s/ANWiy9QXbolQ0fcp2i9Ugw46BP1JZ5AGa4cT2jj6fqigt7p8r4ivTw8nuDEspm-i9qzT2F4flNbmoEDXoACLLUtKoegfP9bOT9PGYqtDzgdYCUSXG3DqPTGdcsJOGJZv4F6Wbj2kez9BJZuDJRxl=w1600",
+   "img": "/images/pooja/kubera-lakshmi.webp",
    "date": "2026-10-05",
-   "read": 7,
-   "excerpt": "Direction, day, lamp and mantra – a simple guide to Kubera pooja on Fridays and Pournami."
+   "pooja": "kubera-lakshmi",
+   "excerpt": "Direction, day, lamp, kolam and mantra: a simple Kubera pooja that any family can do.",
+   "excerpt_ta": "திசை, நாள், விளக்கு, கோலம், மந்திரம்: எந்தக் குடும்பமும் செய்யக்கூடிய எளிய குபேர பூஜை.",
+   "body": "## Who Kubera is\nKubera is the king of the Yakshas, the guardian of the north and the keeper of wealth. He is a great devotee of Shiva. He is worshipped together with Mahalakshmi: she gives wealth, and he looks after it.\n\n## Day and direction\nMany families in Tamil Nadu keep Thursday evening from 5 to 8 as Kubera kalam. Friday and Pournami are also good. Place the picture or lamp so that you face north when you pray, for the north is his direction.\n\n## The Kubera kolam\nDraw a square of nine boxes with rice flour and write these numbers. Every row, every column and both slanting lines add up to 72.\n| 27 20 25\n| 22 24 26\n| 23 28 21\n\n## The pooja, step by step\n1. Clean the place, draw the kolam and light a ghee lamp.\n2. Pray to Vinayagar first.\n3. Put one coin and a flower on each number, from 20 to 28.\n4. Say the Kubera mantra 11 or 108 times. You find it on our Mantras page.\n5. Offer milk, fruit or sweet pongal, and show the camphor.\n6. Share the prasadam. Keep the coins in the pooja room, and give them to someone in need or to a temple.\n\n## Remember\nKubera worship goes along with honest work and giving. Tradition says that wealth stays where it is shared.",
+   "body_ta": "## குபேரர் யார்?\nயக்ஷர்களின் அரசர், வடக்குத் திசையின் காவலர், செல்வத்தைக் காப்பவர் குபேரர். அவர் சிறந்த சிவபக்தர். மகாலட்சுமியோடு சேர்த்து அவரை வழிபடுவது வழக்கம்: செல்வத்தைத் தருபவள் லட்சுமி, அதைக் காப்பவர் குபேரர்.\n\n## நாளும் திசையும்\nவியாழக்கிழமை மாலை 5 முதல் 8 வரை குபேர காலம் என்று தமிழகத்தில் பல குடும்பங்கள் கடைப்பிடிக்கின்றன. வெள்ளிக்கிழமையும் பௌர்ணமியும் நல்ல நாட்கள். வடக்கு அவருடைய திசை என்பதால், நீங்கள் வடக்கு நோக்கி வணங்கும்படி படத்தையோ விளக்கையோ வையுங்கள்.\n\n## குபேர கோலம்\nஅரிசி மாவால் ஒன்பது கட்டங்கள் வரைந்து இந்த எண்களை எழுதுங்கள். எந்த வரிசையைக் கூட்டினாலும், குறுக்காகக் கூட்டினாலும் 72 வரும்.\n| 27 20 25\n| 22 24 26\n| 23 28 21\n\n## பூஜை செய்யும் முறை\n1. இடத்தைச் சுத்தம் செய்து, கோலமிட்டு, நெய் விளக்கு ஏற்றுங்கள்.\n2. முதலில் விநாயகரை வணங்குங்கள்.\n3. 20 முதல் 28 வரை ஒவ்வொரு எண்ணின் மேலும் ஒரு நாணயமும் பூவும் வையுங்கள்.\n4. குபேர மந்திரத்தை 11 அல்லது 108 முறை சொல்லுங்கள். அது எங்கள் மந்திரங்கள் பக்கத்தில் உள்ளது.\n5. பால், பழம் அல்லது சர்க்கரைப் பொங்கல் படைத்து, கற்பூரம் காட்டுங்கள்.\n6. பிரசாதத்தைப் பகிர்ந்து கொள்ளுங்கள். நாணயங்களைப் பூஜை அறையில் வைத்திருந்து, தேவைப்படுபவருக்கோ கோவிலுக்கோ கொடுங்கள்.\n\n## மறக்க வேண்டாம்\nநேர்மையான உழைப்பும் தானமும் சேர்ந்ததே குபேர வழிபாடு. பகிரும் இடத்தில்தான் செல்வம் தங்கும் என்பது நம்பிக்கை."
   }
  ],
- "REVIEWS": [
-  {
-   "name": "Lakshmi R.",
-   "city": "Chennai",
-   "rating": 5,
-   "pooja": "Kubera Lakshmi Pooja",
-   "text": "Received the video on WhatsApp the same evening and could hear our names clearly in the sankalpam. Prasadam arrived in 3 days."
-  },
-  {
-   "name": "Karthik S.",
-   "city": "Singapore",
-   "rating": 5,
-   "pooja": "Sahasra Chandi Maha Yagna",
-   "text": "Paid in SGD without any issue. Watched the yagna live with my parents. Very genuine service."
-  },
-  {
-   "name": "Meena V.",
-   "city": "Coimbatore",
-   "rating": 5,
-   "pooja": "Pradosham Shiva Abhishekam",
-   "text": "Subscribed for monthly Pradosham archana for my family. Reminders come a day before. Om Namah Shivaya."
-  },
-  {
-   "name": "Arun P.",
-   "city": "Dubai",
-   "rating": 4,
-   "pooja": "Navagraha Shanti Homam",
-   "text": "Booking was simple, did not even need an account. Gothram default option helped as we did not know ours."
-  },
-  {
-   "name": "Revathi K.",
-   "city": "Bengaluru",
-   "rating": 5,
-   "pooja": "Annadhanam with Archana",
-   "text": "Sponsored annadhanam for my daughter's birthday and got photos of the seva. Truly blessed."
-  }
- ],
+ "REVIEWS": [],
  "FAQS": [
-  [
-   "Do I need an account to book a pooja?",
-   "No. Guest checkout only needs your name, mobile number and an OTP. You can create an account later to save family profiles."
-  ],
-  [
-   "How will I know the pooja was performed?",
-   "A video and photos of the pooja with your sankalpam are sent on WhatsApp. You can also track every stage on the Track Booking page."
-  ],
-  [
-   "I don't know my gothram. What should I select?",
-   "Select \"Shiva Gothram\" – it is the traditional default for devotees who do not know their gothram."
-  ],
-  [
-   "Can I pay from outside India?",
-   "Yes. We accept USD, SGD, MYR and AED through Razorpay International / Stripe, in addition to UPI, cards and netbanking."
-  ],
-  [
-   "When will prasadam reach me?",
-   "Prasadam is dispatched within 2 days after the pooja. You will get a courier tracking number on WhatsApp and SMS."
-  ],
-  [
-   "Can I cancel a booking?",
-   "Bookings can be cancelled before the booking cutoff date for a full refund. Please see the Refund & Cancellation Policy."
-  ],
-  [
-   "Is this an authorised temple website?",
-   "Yes. The temple authorization letter is displayed on every temple page. Payments go directly to the trust account."
-  ]
+  {
+   "id": "no-account",
+   "topic": "booking",
+   "q": "Do I need an account to book a pooja?",
+   "q_ta": "பூஜை பதிவு செய்ய கணக்கு தேவையா?",
+   "a": "No. Choose the pooja, date and package, then give the names for the sankalpam and your mobile number.",
+   "a_ta": "தேவையில்லை. பூஜை, தேதி, பேக்கேஜைத் தேர்ந்தெடுத்து, சங்கல்பத்திற்கான பெயர்களையும் உங்கள் மொபைல் எண்ணையும் கொடுத்தால் போதும்.",
+   "link": [
+    "/poojas",
+    "See all poojas",
+    "அனைத்து பூஜைகள்"
+   ]
+  },
+  {
+   "id": "gothram",
+   "topic": "booking",
+   "q": "I don't know my gothram. What should I select?",
+   "q_ta": "எனக்குக் கோத்திரம் தெரியாது. எதைத் தேர்ந்தெடுப்பது?",
+   "a": "Keep \"Shiva Gothram\". It is the traditional choice for devotees who do not know their gothram.",
+   "a_ta": "\"Shiva Gothram\" என்றே விடுங்கள். கோத்திரம் தெரியாதவர்களுக்கு வழக்கமாகச் சொல்லப்படுவது அதுவே."
+  },
+  {
+   "id": "for-others",
+   "topic": "booking",
+   "q": "Can I book for my family or for someone else?",
+   "q_ta": "குடும்பத்திற்கோ வேறு ஒருவருக்கோ பதிவு செய்யலாமா?",
+   "a": "Yes. The package decides how many names are read in the sankalpam. If it is a gift, tick the gift option and write the greeting: we send the card on WhatsApp.",
+   "a_ta": "செய்யலாம். சங்கல்பத்தில் எத்தனை பெயர்கள் என்பது பேக்கேஜைப் பொறுத்தது. பரிசாக இருந்தால் பரிசு என்பதைத் தேர்ந்தெடுத்து வாழ்த்தை எழுதுங்கள்; வாழ்த்து அட்டை WhatsApp-இல் அனுப்பப்படும்."
+  },
+  {
+   "id": "proof",
+   "topic": "booking",
+   "q": "How will I know the pooja was performed?",
+   "q_ta": "பூஜை நடந்தது எனக்கு எப்படித் தெரியும்?",
+   "a": "A video of the pooja with your sankalpam is sent on WhatsApp, usually within 24 hours after the pooja.",
+   "a_ta": "உங்கள் சங்கல்பத்துடன் நடந்த பூஜையின் வீடியோ WhatsApp-இல் வரும். வழக்கமாக பூஜை முடிந்த 24 மணி நேரத்திற்குள் அனுப்பப்படும்."
+  },
+  {
+   "id": "track",
+   "topic": "booking",
+   "q": "Where can I see my booking?",
+   "q_ta": "என் பதிவை எங்கே பார்ப்பது?",
+   "a": "On the tracking page. The phone or computer you booked with shows it at once. On another one, enter the request ID and the mobile number you booked with.",
+   "a_ta": "பதிவின் நிலை பக்கத்தில். பதிவு செய்த மொபைல் அல்லது கணினியில் உடனே தெரியும். வேறு சாதனத்தில் கோரிக்கை எண்ணையும், பதிவு செய்த மொபைல் எண்ணையும் கொடுங்கள்.",
+   "link": [
+    "/track",
+    "Track a booking",
+    "பதிவைப் பார்க்க"
+   ]
+  },
+  {
+   "id": "how-to-pay",
+   "topic": "payment",
+   "q": "How do I pay?",
+   "q_ta": "எப்படிப் பணம் செலுத்துவது?",
+   "a": "On this website, by UPI, card or net banking through Razorpay. A booking is confirmed only after the payment is received.",
+   "a_ta": "இந்த இணையதளத்திலேயே, Razorpay மூலம் UPI, கார்டு அல்லது நெட் பேங்கிங் வழியாக. பணம் கிடைத்த பிறகே பதிவு உறுதியாகும்."
+  },
+  {
+   "id": "abroad-payment",
+   "topic": "payment",
+   "q": "Can I pay from outside India?",
+   "q_ta": "வெளிநாட்டிலிருந்து பணம் செலுத்தலாமா?",
+   "a": "Tell us your country on WhatsApp. The temple office will say which payment options work from there.",
+   "a_ta": "உங்கள் நாட்டை WhatsApp-இல் சொல்லுங்கள். அங்கிருந்து செலுத்தும் வழிகளைக் கோயில் அலுவலகம் தெரிவிக்கும்."
+  },
+  {
+   "id": "cancel",
+   "topic": "payment",
+   "q": "Can I cancel a booking?",
+   "q_ta": "பதிவை ரத்து செய்யலாமா?",
+   "a": "Yes, with a full refund until the booking closing date shown for that pooja. After that it cannot be cancelled, but it can be moved to another date once. Send us your request ID.",
+   "a_ta": "அந்தப் பூஜையின் பதிவு கடைசி நாள் வரை ரத்து செய்து முழுப் பணத்தையும் திரும்பப் பெறலாம். அதன் பிறகு ரத்து செய்ய முடியாது; ஆனால் ஒரு முறை வேறு தேதிக்கு மாற்றலாம். உங்கள் கோரிக்கை எண்ணை அனுப்புங்கள்.",
+   "link": [
+    "/policy?p=refund",
+    "Refund policy",
+    "பணம் திரும்பப்பெறும் கொள்கை"
+   ]
+  },
+  {
+   "id": "refund-time",
+   "topic": "payment",
+   "q": "When will I get my refund?",
+   "q_ta": "பணம் எப்போது திரும்ப வரும்?",
+   "a": "Within 5 to 7 working days, to the same account or card you paid from.",
+   "a_ta": "5 முதல் 7 வேலை நாட்களுக்குள், நீங்கள் செலுத்திய அதே கணக்கிற்கோ கார்டிற்கோ வரும்."
+  },
+  {
+   "id": "genuine",
+   "topic": "payment",
+   "q": "How do I know this website belongs to the temple?",
+   "q_ta": "இது கோயிலின் இணையதளம் தானா?",
+   "a": "Call the temple office on the number on this website, or visit us, before you pay. Our registration number is 04/123/2022. Payment details are given only by the temple office.",
+   "a_ta": "பணம் செலுத்தும் முன் இந்த இணையதளத்தில் உள்ள எண்ணில் கோயில் அலுவலகத்தை அழையுங்கள், அல்லது நேரில் வாருங்கள். எங்கள் பதிவு எண் 04/123/2022. கட்டண விவரங்களைக் கோயில் அலுவலகம் மட்டுமே கொடுக்கும்.",
+   "link": [
+    "/contact",
+    "Phone and address",
+    "தொலைபேசி, முகவரி"
+   ]
+  },
+  {
+   "id": "when-prasadam",
+   "topic": "delivery",
+   "q": "When will the prasadam reach me?",
+   "q_ta": "பிரசாதம் எப்போது வந்து சேரும்?",
+   "a": "It is sent within 2 working days after the pooja and takes 3 to 7 working days within India. You will get the courier number on WhatsApp.",
+   "a_ta": "பூஜை முடிந்த 2 வேலை நாட்களுக்குள் அனுப்பப்படும்; இந்தியாவிற்குள் 3 முதல் 7 வேலை நாட்களில் வந்து சேரும். கூரியர் எண் WhatsApp-இல் வரும்."
+  },
+  {
+   "id": "charges",
+   "topic": "delivery",
+   "q": "What is the delivery charge?",
+   "q_ta": "அனுப்பும் கட்டணம் எவ்வளவு?",
+   "a": "Prasadam with a pooja: ₹99 within India, and free with a yagam. Shop and prasadam orders: ₹79, free from ₹999.",
+   "a_ta": "பூஜையுடன் பிரசாதம்: இந்தியாவிற்குள் ₹99; யாகத்திற்கு இலவசம். கடை, பிரசாத ஆர்டர்கள்: ₹79; ₹999 முதல் இலவசம்.",
+   "link": [
+    "/policy?p=shipping",
+    "Shipping policy",
+    "அனுப்பும் கொள்கை"
+   ]
+  },
+  {
+   "id": "abroad-delivery",
+   "topic": "delivery",
+   "q": "Do you send prasadam abroad?",
+   "q_ta": "வெளிநாட்டிற்குப் பிரசாதம் அனுப்புவீர்களா?",
+   "a": "Yes. It takes 10 to 20 working days, depending on customs. Ask us for the courier charge to your country.",
+   "a_ta": "அனுப்புவோம். சுங்கச் சோதனையைப் பொறுத்து 10 முதல் 20 வேலை நாட்கள் ஆகும். உங்கள் நாட்டிற்கான கூரியர் கட்டணத்தைக் கேளுங்கள்."
+  },
+  {
+   "id": "damaged",
+   "topic": "delivery",
+   "q": "My parcel came damaged. What should I do?",
+   "q_ta": "பார்சல் சேதமாகி வந்தால் என்ன செய்வது?",
+   "a": "Send us a photo on WhatsApp within 48 hours of delivery, and we will send it again.",
+   "a_ta": "வந்த 48 மணி நேரத்திற்குள் ஒரு புகைப்படத்தை WhatsApp-இல் அனுப்புங்கள். மீண்டும் அனுப்பி வைப்போம்."
+  },
+  {
+   "id": "returns",
+   "topic": "delivery",
+   "q": "Can I return something I bought in the shop?",
+   "q_ta": "கடையில் வாங்கியதைத் திருப்பிக் கொடுக்கலாமா?",
+   "a": "Yes, unused and within 7 days of delivery. Prasadam cannot be returned.",
+   "a_ta": "பயன்படுத்தாமல், வந்த 7 நாட்களுக்குள் திருப்பிக் கொடுக்கலாம். பிரசாதத்தைத் திருப்பிக் கொடுக்க முடியாது."
+  },
+  {
+   "id": "hours",
+   "topic": "temple",
+   "q": "When is the temple open?",
+   "q_ta": "கோயில் எப்போது திறந்திருக்கும்?",
+   "a": "Every day from 6:00 AM to 12:30 PM and from 4:00 PM to 9:00 PM.",
+   "a_ta": "தினமும் காலை 6:00 முதல் 12:30 வரை, மாலை 4:00 முதல் இரவு 9:00 வரை.",
+   "link": [
+    "/contact",
+    "Map and address",
+    "வரைபடம், முகவரி"
+   ]
+  },
+  {
+   "id": "special-darshan",
+   "topic": "temple",
+   "q": "What is Special Darshan?",
+   "q_ta": "சிறப்பு தரிசனம் என்றால் என்ன?",
+   "a": "You choose a date and time, and have priority darshan at that time. It is ₹250 for each person, or ₹500 with an archana in your name. Up to 10 people can come on one ticket.",
+   "a_ta": "நீங்கள் தேர்ந்தெடுக்கும் நாளிலும் நேரத்திலும் முன்னுரிமை தரிசனம். ஒருவருக்கு ₹250; உங்கள் பெயரில் அர்ச்சனையுடன் ₹500. ஒரு டிக்கெட்டில் 10 பேர் வரை வரலாம்.",
+   "link": [
+    "/darshan",
+    "Book Special Darshan",
+    "சிறப்பு தரிசனப் பதிவு"
+   ]
+  },
+  {
+   "id": "auto-debit",
+   "topic": "plans",
+   "q": "Is money taken automatically for a subscription?",
+   "q_ta": "சந்தாவிற்குப் பணம் தானாகவே எடுக்கப்படுமா?",
+   "a": "No. You pay for one month at a time, and it continues only when you pay for the next month. You can pay from 10 days before the month ends.",
+   "a_ta": "இல்லை. ஒவ்வொரு மாதமும் நீங்களே செலுத்த வேண்டும்; அடுத்த மாதத்திற்குச் செலுத்தினால் மட்டுமே தொடரும். மாதம் முடிய 10 நாட்களுக்கு முன்பிருந்தே செலுத்தலாம்.",
+   "link": [
+    "/subscriptions",
+    "Pooja subscriptions",
+    "பூஜை சந்தாக்கள்"
+   ]
+  },
+  {
+   "id": "membership",
+   "topic": "plans",
+   "q": "How often do I pay for a membership?",
+   "q_ta": "உறுப்பினர் கட்டணம் எத்தனை முறை செலுத்த வேண்டும்?",
+   "a": "Once. A yearly membership runs for 12 months from the payment and ends by itself. A lifetime membership has no end date.",
+   "a_ta": "ஒரு முறை மட்டும். ஆண்டு உறுப்பினர் கட்டணம் செலுத்திய நாளிலிருந்து 12 மாதங்கள் செல்லும், பிறகு தானாக முடியும். வாழ்நாள் உறுப்பினருக்கு முடிவு தேதி இல்லை.",
+   "link": [
+    "/membership",
+    "Membership",
+    "உறுப்பினர்"
+   ]
+  }
  ],
  "SITE": {
   "name": "Sri Navapasana Raja Murugan Temple (Siddhar Peedam)",
@@ -1209,7 +1351,7 @@
   "short_ta": "ஸ்ரீ நவபாஷாண ராஜ முருகன்",
   "phone": "+91 88255 56580",
   "phoneRaw": "918825556580",
-  "email": "info@example.com",
+  "email": "navapasanamurugarkoil@gmail.com",
   "address": "SRD Royal City Annex, 24-25A, Murugan Kovil Street, North Poonamallee, Malayambakkam, Chennai, Tamil Nadu – 600123",
   "mapUrl": "https://maps.app.goo.gl/RwVYhB1NcP7RzCFEA",
   "mapEmbed": "https://maps.google.com/maps?q=13.0368352,80.0909403&z=16&output=embed",
@@ -1219,6 +1361,7 @@
   "name": "Viralli Herbal Hospital",
   "ta": "விரல்லி மூலிகை மருத்துவமனை",
   "timings": "Mon – Sat · 9:00 AM – 1:00 PM, 4:00 – 8:00 PM",
+  "timings_ta": "திங்கள் – சனி · காலை 9 – மதியம் 1, மாலை 4 – இரவு 8",
   "maxPerDay": 5,
   "closedDays": [
    0
@@ -1239,133 +1382,156 @@
     "id": "pharma",
     "name": "Viralli Herbal Pharma",
     "ta": "விரல்லி ஹெர்பல் பார்மா",
-    "icon": "leaf",
-    "img": "pharma",
     "desc": "Manufacturer of Siddha and herbal medicines – lehyam, capsules, choornam, oils and herbal ghee – prepared in-house.",
-    "link": [
-     "Shop Siddha products",
-     "/shop#siddha"
-    ]
+    "desc_ta": "லேகியம், கேப்சூல், சூரணம், எண்ணெய், மூலிகை நெய் ஆகிய சித்த, மூலிகை மருந்துகளை நாங்களே தயாரிக்கிறோம்."
    },
    {
     "id": "siddha",
     "name": "Viralli Siddha",
     "ta": "விரல்லி சித்தா",
-    "icon": "sparkle",
-    "img": "doctor",
     "desc": "Traditional Siddha consultation with Naadi (pulse) diagnosis, herbal medicines and Siddha therapies.",
-    "link": [
-     "See Siddha treatments",
-     "#siddha"
-    ]
+    "desc_ta": "நாடி பரிசோதனை, மூலிகை மருந்துகள், சித்த சிகிச்சைகளுடன் கூடிய பாரம்பரிய சித்த ஆலோசனை."
    },
    {
     "id": "physio",
     "name": "Physio",
     "ta": "பிசியோதெரபி",
-    "icon": "users",
-    "img": "physio",
     "desc": "Physiotherapy and rehabilitation for back, neck, joint and nerve-related pain, alongside Siddha care.",
-    "link": [
-     "See physiotherapy",
-     "#physio"
-    ]
+    "desc_ta": "முதுகு, கழுத்து, மூட்டு, நரம்பு சார்ந்த வலிகளுக்கு சித்த சிகிச்சையுடன் சேர்ந்த பிசியோதெரபி."
    }
   ],
   "siddha": [
    [
     "Naadi (pulse) consultation",
     "நாடி பரிசோதனை",
-    "Siddha diagnosis through the pulse, followed by a personal treatment and diet plan."
+    "Siddha diagnosis through the pulse, followed by a personal treatment and diet plan.",
+    "நாடி பார்த்து நோயறிந்து, உங்களுக்கேற்ற சிகிச்சையும் உணவு முறையும் வகுக்கப்படும்."
    ],
    [
     "Varmam therapy",
     "வர்மம்",
-    "Traditional pressure-point therapy of the Siddha system."
+    "Traditional pressure-point therapy of the Siddha system.",
+    "சித்த மருத்துவத்தின் பாரம்பரிய வர்மப் புள்ளி சிகிச்சை."
    ],
    [
     "Thokkanam",
     "தொக்கணம்",
-    "Siddha therapeutic massage with medicated oils."
+    "Siddha therapeutic massage with medicated oils.",
+    "மூலிகை எண்ணெய்களால் செய்யப்படும் சித்த சிகிச்சை மசாஜ்."
    ],
    [
     "Herbal medicines",
     "மூலிகை மருந்துகள்",
-    "Lehyam, choornam, capsules and oils from Viralli Herbal Pharma."
+    "Lehyam, choornam, capsules and oils from Viralli Herbal Pharma.",
+    "விரல்லி ஹெர்பல் பார்மாவின் லேகியம், சூரணம், கேப்சூல், எண்ணெய்கள்."
    ],
    [
     "Joint & skin care",
     "மூட்டு, தோல் பராமரிப்பு",
-    "Siddha care for joint pain, skin conditions and lifestyle problems."
+    "Siddha care for joint pain, skin conditions and lifestyle problems.",
+    "மூட்டு வலி, தோல் பிரச்சினைகள், வாழ்க்கைமுறை சார்ந்த பிரச்சினைகளுக்கு சித்த சிகிச்சை."
    ],
    [
     "Lifestyle & diet guidance",
     "உணவு முறை",
-    "Seasonal diet and daily routine advice according to Siddha principles."
+    "Seasonal diet and daily routine advice according to Siddha principles.",
+    "சித்த முறைப்படி பருவத்திற்கேற்ற உணவு, தினசரி பழக்கவழக்க ஆலோசனை."
    ]
   ],
   "moolaValarchi": {
    "title": "Brain Development – Moola Valarchi",
    "ta": "மூளை வளர்ச்சி – குழந்தைகள் நலம்",
    "desc": "Supportive Siddha care for children with developmental and neurological conditions, given alongside the child's paediatrician and therapists.",
+   "desc_ta": "வளர்ச்சி, நரம்பியல் சார்ந்த பிரச்சினைகள் உள்ள குழந்தைகளுக்கு, அவர்களின் குழந்தை மருத்துவர், சிகிச்சையாளர்களுடன் இணைந்து தரும் துணை சித்த சிகிச்சை.",
    "areas": [
     "Speech and language delay",
     "Attention and learning difficulties",
     "Developmental delay",
     "Muscle tone and movement difficulties",
     "Sleep and behaviour support"
+   ],
+   "areas_ta": [
+    "பேச்சு, மொழி தாமதம்",
+    "கவனம், கற்றல் சிரமங்கள்",
+    "வளர்ச்சி தாமதம்",
+    "தசை, அசைவு சிரமங்கள்",
+    "தூக்கம், நடத்தை சார்ந்த உதவி"
    ]
   },
   "general": [
    [
     "Fever, cold & infections",
-    "Consultation and treatment for common illnesses"
+    "Consultation and treatment for common illnesses",
+    "காய்ச்சல், சளி, தொற்று",
+    "பொதுவான நோய்களுக்கு ஆலோசனையும் சிகிச்சையும்"
    ],
    [
     "BP & sugar check",
-    "Regular monitoring and lifestyle advice"
+    "Regular monitoring and lifestyle advice",
+    "இரத்த அழுத்தம், சர்க்கரை பரிசோதனை",
+    "தொடர் கண்காணிப்பு, வாழ்க்கைமுறை ஆலோசனை"
    ],
    [
     "Digestive problems",
-    "Acidity, constipation and appetite issues"
+    "Acidity, constipation and appetite issues",
+    "செரிமானப் பிரச்சினைகள்",
+    "அசிடிட்டி, மலச்சிக்கல், பசியின்மை"
    ],
    [
     "Skin & allergy",
-    "Rashes, itching and seasonal allergies"
+    "Rashes, itching and seasonal allergies",
+    "தோல், அலர்ஜி",
+    "தடிப்பு, அரிப்பு, பருவகால அலர்ஜி"
    ],
    [
     "Women's health",
-    "Menstrual and post-delivery care"
+    "Menstrual and post-delivery care",
+    "பெண்கள் நலம்",
+    "மாதவிடாய், பிரசவத்திற்குப் பிந்தைய கவனிப்பு"
    ],
    [
     "Elderly care",
-    "Joint pain, weakness and routine check-ups"
+    "Joint pain, weakness and routine check-ups",
+    "முதியோர் நலம்",
+    "மூட்டு வலி, பலவீனம், வழக்கமான பரிசோதனை"
    ]
   ],
   "physio": [
    [
     "Back & neck pain",
-    "PIVD / disc prolapse, spondylosis"
+    "PIVD / disc prolapse, spondylosis",
+    "முதுகு, கழுத்து வலி",
+    "டிஸ்க் விலகல் (PIVD), ஸ்பாண்டிலோசிஸ்"
    ],
    [
     "Joint pain",
-    "Knee, shoulder, frozen shoulder"
+    "Knee, shoulder, frozen shoulder",
+    "மூட்டு வலி",
+    "முழங்கால், தோள்பட்டை, உறைந்த தோள்பட்டை"
    ],
    [
     "Nerve & stroke rehab",
-    "Paralysis and balance recovery"
+    "Paralysis and balance recovery",
+    "நரம்பு, பக்கவாத மறுவாழ்வு",
+    "பக்கவாதம், உடல் சமநிலை மீட்பு"
    ],
    [
     "Sports & injury rehab",
-    "Sprains, post-fracture stiffness"
+    "Sprains, post-fracture stiffness",
+    "விளையாட்டுக் காயங்கள்",
+    "சுளுக்கு, எலும்பு முறிவுக்குப் பின் விறைப்பு"
    ],
    [
     "Post-surgery rehab",
-    "After knee / spine surgery"
+    "After knee / spine surgery",
+    "அறுவை சிகிச்சைக்குப் பின்",
+    "முழங்கால், முதுகெலும்பு அறுவை சிகிச்சைக்குப் பின்"
    ],
    [
     "Posture & ergonomics",
-    "Exercises for desk workers"
+    "Exercises for desk workers",
+    "உடல் நிலை, அமரும் முறை",
+    "மேசைப் பணியாளர்களுக்கான உடற்பயிற்சிகள்"
    ]
   ]
  },
@@ -1376,6 +1542,11 @@
    "Rudraksha mala",
    "Thiruneer (vibhuti)",
    "Yagam prasadam & raksha"
+  ],
+  "items_ta": [
+   "ருத்ராட்ச மாலை",
+   "திருநீறு",
+   "யாக பிரசாதம், ரட்சை"
   ]
  }
 }

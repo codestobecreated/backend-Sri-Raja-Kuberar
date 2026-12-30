@@ -1,0 +1,12 @@
+{% autoescape off %}New enquiry from the website
+
+Name: {{ enquiry.name|default:"Not given" }}
+Mobile: {{ enquiry.mobile|default:"Not given" }}
+Email: {{ enquiry.email|default:"Not given" }}
+About: {{ enquiry.subject|default:"Not given" }}
+Received: {{ enquiry.created_at|date:"d-m-Y, g:i A" }}
+
+{{ enquiry.message }}
+{% if whatsapp %}
+Reply on WhatsApp: https://wa.me/{{ whatsapp }}
+{% endif %}{% endautoescape %}

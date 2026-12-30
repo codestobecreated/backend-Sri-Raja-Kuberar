@@ -4,5 +4,8 @@ __pycache__/
 db.sqlite3
 db.sqlite3-wal
 db.sqlite3-shm
+backups/
+gunicorn.pid
+logs/
 staticfiles/
 .env

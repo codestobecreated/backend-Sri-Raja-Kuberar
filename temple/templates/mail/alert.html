@@ -1,0 +1,18 @@
+{% extends 'mail/base.html' %}
+{% block body %}
+<h1 style="margin:0 0 16px;font-size:24px;line-height:1.35;color:#781f17;">New enquiry from the website</h1>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-bottom:1px solid #efe3cf;margin-bottom:20px;">
+  <tr><td style="border-top:1px solid #efe3cf;padding:10px 12px 10px 0;width:90px;color:#5e3a2e;">Name</td><td style="border-top:1px solid #efe3cf;padding:10px 0;font-weight:bold;">{{ enquiry.name|default:"Not given" }}</td></tr>
+  <tr><td style="border-top:1px solid #efe3cf;padding:10px 12px 10px 0;color:#5e3a2e;">Mobile</td><td style="border-top:1px solid #efe3cf;padding:10px 0;font-weight:bold;">{{ enquiry.mobile|default:"Not given" }}</td></tr>
+  <tr><td style="border-top:1px solid #efe3cf;padding:10px 12px 10px 0;color:#5e3a2e;">Email</td><td style="border-top:1px solid #efe3cf;padding:10px 0;font-weight:bold;word-break:break-word;">{{ enquiry.email|default:"Not given" }}</td></tr>
+  <tr><td style="border-top:1px solid #efe3cf;padding:10px 12px 10px 0;color:#5e3a2e;">About</td><td style="border-top:1px solid #efe3cf;padding:10px 0;font-weight:bold;">{{ enquiry.subject|default:"Not given" }}</td></tr>
+  <tr><td style="border-top:1px solid #efe3cf;padding:10px 12px 10px 0;color:#5e3a2e;">Received</td><td style="border-top:1px solid #efe3cf;padding:10px 0;font-weight:bold;">{{ enquiry.created_at|date:"d-m-Y, g:i A" }}</td></tr>
+</table>
+<div style="margin:0 0 24px;padding:16px 18px;background:#fffaeb;border-radius:16px;font-size:17px;word-break:break-word;">{{ enquiry.message|linebreaksbr }}</div>
+{% if whatsapp %}<p style="margin:0 0 10px;">
+  <a href="https://wa.me/{{ whatsapp }}?text={{ reply|urlencode:"" }}" style="display:inline-block;margin:0 8px 8px 0;padding:11px 22px;border-radius:999px;background:#0b6b3a;color:#ffffff;font-weight:bold;text-decoration:none;">Reply on WhatsApp</a>
+  <a href="tel:+{{ whatsapp }}" style="display:inline-block;margin:0 0 8px;padding:10px 21px;border-radius:999px;border:1px solid #781f17;color:#781f17;font-weight:bold;text-decoration:none;">Call</a>
+</p>{% endif %}
+<p style="margin:0;font-size:15px;color:#5e3a2e;">{% if whatsapp %}The WhatsApp button opens with a thank-you message already written.{% endif %}{% if can_mail %} Replying to this mail goes to {{ enquiry.email }}.{% endif %}</p>
+{% endblock %}
+{% block foot %}Sent by the contact form of the temple website. All enquiries are also kept in Django admin, under Contact messages.{% endblock %}

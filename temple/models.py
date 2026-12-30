@@ -3,9 +3,13 @@ from django.db import models
 
 # ---------------------------------------------------------------- Devotees & OTP
 class Devotee(models.Model):
-    """A website user, identified by mobile number (OTP login)."""
+    """A website user, identified by mobile number. Logs in with a password (accounts.py) or an OTP."""
     mobile = models.CharField(max_length=15, unique=True, help_text='Last 10 digits of the mobile number')
+    # null, not '': two devotees without an address must not clash
+    email = models.EmailField(max_length=254, unique=True, null=True, blank=True, help_text='Lower case. For logging in and for a forgotten password')
     name = models.CharField(max_length=120, blank=True)
+    password = models.CharField(max_length=128, blank=True, editable=False)  # hashed by Django
+    mobile_verified = models.BooleanField(default=False, help_text='Set when the devotee signs in with an OTP. Staff rights need it')
     is_staff = models.BooleanField(default=False, help_text='Can use the website admin panel (/admin page)')
     profile = models.JSONField(default=dict, blank=True, help_text='Other profile fields: country code, refCode, membership, reminders…')
     family = models.JSONField(default=list, blank=True, help_text='Saved family profiles')
@@ -21,6 +25,8 @@ class Devotee(models.Model):
 
 
 class OtpCode(models.Model):
+    LOGIN, RESET = 'login', 'reset'
+    purpose = models.CharField(max_length=10, choices=[(LOGIN, 'Login'), (RESET, 'New password')], default=LOGIN)
     mobile = models.CharField(max_length=15, db_index=True)
     code = models.CharField(max_length=6)
     attempts = models.PositiveSmallIntegerField(default=0)
@@ -77,7 +83,7 @@ class Record(models.Model):
         if self.STATUS_LABELS and isinstance(status, int) and 0 <= status < len(self.STATUS_LABELS):
             status = self.STATUS_LABELS[status]
         if 'active' in d and not status:
-            status = 'Active' if d.get('active') else 'Paused'
+            status = 'Active' if d.get('active') else 'Paused' if d.get('paid') else 'Requested'
         self.status = str(status or '')[:40]
         self.date = str(d.get('date') or d.get('next') or '')[:20]
 
@@ -91,6 +97,13 @@ class Booking(Record):
 
     class Meta(Record.Meta):
         verbose_name = 'Pooja booking'
+
+    def fill_columns(self):
+        super().fill_columns()
+        if not (self.data or {}).get('paid') and self.status == self.STATUS_LABELS[0]:
+            self.status = 'Requested'
+        if (self.data or {}).get('cancelled'):
+            self.status = 'Cancelled'
 
 
 class ShopOrder(Record):
@@ -112,6 +125,17 @@ class Donation(Record):
 class Subscription(Record):
     TITLE_FIELD = 'plan'
     NAME_FIELD = 'name'
+
+
+class Membership(Record):
+    TITLE_FIELD = 'plan'
+    NAME_FIELD = 'name'
+
+    def fill_columns(self):
+        super().fill_columns()
+        d = self.data or {}
+        self.status = 'Cancelled' if d.get('cancelled') else 'Paid' if d.get('paid') else 'Requested'
+        self.date = str(d.get('paidUntil') or '')[:20]
 
 
 class Appointment(Record):
@@ -145,13 +169,14 @@ RECORD_MODELS = {
     'orders': ShopOrder,
     'donations': Donation,
     'subs': Subscription,
+    'members': Membership,
     'appointments': Appointment,
     'darshan': DarshanTicket,
     'eventRegs': EventRegistration,
 }
 
 
-# ---------------------------------------------------------------- Website content (was assets/data.js)
+# ---------------------------------------------------------------- Website content (defaults: frontend/src/data)
 class CatalogItem(models.Model):
     COLLECTIONS = [
         ('POOJAS', 'Poojas / Yagnas'), ('TEMPLES', 'Temples'), ('PRIESTS', 'Priests / Trustees'),
@@ -163,6 +188,8 @@ class CatalogItem(models.Model):
     ]
     # collections that are a single object rather than a list
     OBJECTS = {'SITE', 'HOSPITAL', 'DAKSHINAI'}
+    # items with a page of their own, and the field its address is made from
+    TITLES = {'ARTICLES': 'title', 'POOJAS': 'name', 'PRODUCTS': 'name', 'TEMPLES': 'name'}
 
     collection = models.CharField(max_length=20, choices=COLLECTIONS, db_index=True)
     slug = models.CharField(max_length=80)
@@ -176,10 +203,25 @@ class CatalogItem(models.Model):
         unique_together = [('collection', 'slug')]
         verbose_name = 'Website content item'
 
+    def save(self, *args, **kwargs):
+        if self.collection in self.TITLES and isinstance(self.data, dict):
+            self.keep_old_titles()
+        super().save(*args, **kwargs)
+
+    def keep_old_titles(self):
+        """The address of the page is made from the title: the earlier titles stay, so that links already shared still open it."""
+        before = CatalogItem.objects.filter(pk=self.pk).values_list('data', flat=True).first()
+        if not isinstance(before, dict):
+            return
+        key = self.TITLES[self.collection]
+        titles = [*before.get('old_titles', []), before.get(key)]
+        old = [t for t in dict.fromkeys(titles) if t and t != self.data.get(key)]
+        self.data = {**{k: v for k, v in self.data.items() if k != 'old_titles'}, **({'old_titles': old} if old else {})}
+
     def __str__(self):
         d = self.data
         if isinstance(d, dict):
-            label = d.get('name') or d.get('title') or self.slug
+            label = d.get('name') or d.get('title') or d.get('q') or self.slug
         elif isinstance(d, list) and d:
             label = d[0]
         else:
@@ -208,6 +250,7 @@ class ContactMessage(models.Model):
     subject = models.CharField(max_length=200, blank=True)
     message = models.TextField(blank=True)
     data = models.JSONField(default=dict, blank=True)
+    mail = models.CharField(max_length=200, blank=True, help_text='Which mails were sent about this enquiry')
     created_at = models.DateTimeField(auto_now_add=True)
 
     class Meta:
