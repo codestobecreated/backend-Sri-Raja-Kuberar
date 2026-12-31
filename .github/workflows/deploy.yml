@@ -50,7 +50,13 @@ jobs:
           mkdir -p ~/.ssh
           echo "${{ secrets.SSH_PRIVATE_KEY }}" > ~/.ssh/deploy_key
           chmod 600 ~/.ssh/deploy_key
-          ssh-keyscan -p "$SSH_PORT" -H "${{ secrets.SSH_HOST }}" >> ~/.ssh/known_hosts
+          # the server sometimes does not answer the first time
+          for try in 1 2 3 4 5; do
+            ssh-keyscan -T 10 -p "$SSH_PORT" -H "${{ secrets.SSH_HOST }}" > ~/.ssh/known_hosts || true
+            [ -s ~/.ssh/known_hosts ] && exit 0
+            sleep $((try * 5))
+          done
+          echo "::error::The server does not answer on the SSH port"; exit 1
 
       - name: Upload changed files
         env:

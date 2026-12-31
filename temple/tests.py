@@ -12,7 +12,7 @@ from django.core.cache import cache
 from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
 
-from . import gateways, rules
+from . import gateways, mails, rules
 from .models import RECORD_MODELS, CatalogItem, ContactMessage, Devotee, OtpCode, SiteSetting
 
 LIVE = {'DEBUG': False, 'RK_DEMO_OTP': '', 'RK_STAFF_MOBILES': ['9000000001']}
@@ -274,6 +274,37 @@ class PaymentTest(TestCase):
         with patch.object(gateways, '_call', return_value={'items': [self.payment(id='pay_0', status='failed'), self.payment()]}):
             answer = self.post('pay/start', ask).json()
         self.assertEqual((answer['paid'], answer['item']['paid'], self.data()['paymentId']), (True, True, 'pay_1'))
+
+    DONATION = {'id': 'DN1', 'cause': 'Annadhanam', 'amount': 1001, 'name': 'Kumar', 'mobile': '9000000009', 'email': 'kumar@temple.test',
+                'pan': 'abcde1234f', 'address': '1 Car Street, Salem 636001'}
+
+    def test_a_donation_needs_pan_name_and_address(self):
+        for wrong in ({'pan': ''}, {'pan': 'ABCDE12345'}, {'address': ' '}, {'name': ''}):
+            self.assertEqual(self.save('donations', **{**self.DONATION, **wrong})['rejected'], ['DN1'], wrong)
+        self.assertEqual(self.save('donations', **self.DONATION)['items']['DN1']['pan'], 'ABCDE1234F')
+
+    @override_settings(EMAIL_HOST_PASSWORD='x')
+    @patch('temple.mails.in_background', lambda work, *args: work(*args))
+    def test_the_receipt_is_mailed_once_after_the_payment(self):
+        self.save('donations', **self.DONATION)
+        with patch.object(gateways, 'create_payment_order', return_value={'id': 'order_1'}), patch.object(gateways, 'captured_payment', return_value=None):
+            self.post('pay/start', {'key': 'donations', 'id': 'DN1'})
+        self.assertEqual(len(mail.outbox), 0)
+        self.hook(secret='hook', amount=100100)
+        self.hook(secret='hook', amount=100100)
+        self.assertEqual([m.to for m in mail.outbox], [['kumar@temple.test']])
+        text = mail.outbox[0].body
+        for part in ('DN1', 'ABCDE1234F', '1,001', 'Salem', 'pay_1'):
+            self.assertIn(part, text)
+        self.assertNotIn('80G', text)  # the trust's approval has not been entered
+
+    def test_receipt_names_the_80g_approval_once_it_is_entered(self):
+        SiteSetting.objects.create(key='trust', value={'pan': 'AAATT1234F', 'approval': 'AAATT1234FF20261'})
+        paid = {**self.DONATION, 'paidAt': '2027-03-31T20:00:00+00:00', 'paymentId': 'pay_1'}  # 1 April in India
+        for lang, day in (('en', '31 May 2028'), ('ta', '31.05.2028')):
+            text = mails.receipt_mail({**paid, 'lang': lang}).body
+            self.assertIn('AAATT1234FF20261', text)
+            self.assertIn(day, text)
 
     def test_only_the_owner_can_start_a_payment(self):
         self.booking()
@@ -674,7 +705,7 @@ class AccountTest(TestCase):
 
     def test_bookings_of_this_browser_move_into_the_account(self):
         for client, ref in ((self.client, 'DN1'), (self.client_class(), 'DN2')):
-            saved = self.post('records/donations', client, upsert=[{'id': ref, 'cause': 'x', 'amount': 100, 'mobile': '9000000009'}])
+            saved = self.post('records/donations', client, upsert=[{'id': ref, 'cause': 'x', 'amount': 100, 'mobile': '9000000009', 'pan': 'ABCDE1234F', 'name': 'K', 'address': '1 Car St, Salem 636001'}])
             self.assertEqual(saved.json()['saved'], [ref])
         records = self.sign_up().json()['state']['records']['donations']
         self.assertEqual([r['id'] for r in records], ['DN1'])  # not the other browser's with the same mobile number

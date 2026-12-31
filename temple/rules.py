@@ -139,6 +139,13 @@ def _order(d):
 
 def _donation(d):
     d['amount'] = _count(d.get('amount'), 11, 10_000_000, 'Donation amount')
+    d['pan'] = re.sub(r'\s', '', str(d.get('pan') or '')).upper()
+    if not re.fullmatch(r'[A-Z]{5}\d{4}[A-Z]', d['pan']):
+        raise Refused('Please enter the PAN: 10 characters, like ABCDE1234F.')
+    # both are part of the yearly donation statement to the Income Tax Department (Form 113)
+    if not str(d.get('name') or '').strip() or not str(d.get('address') or '').strip():
+        raise Refused('Please enter your name and address.')
+    d['address'] = str(d['address']).strip()[:300]
 
 
 def _subscription(d):

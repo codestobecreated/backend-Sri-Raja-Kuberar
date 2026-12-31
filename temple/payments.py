@@ -11,7 +11,7 @@ from django.utils import timezone
 from django.views.decorators.csrf import csrf_exempt
 from django.views.decorators.http import require_POST
 
-from . import gateways, rules
+from . import gateways, mails, rules
 from .models import RECORD_MODELS
 from .views import body, current_devotee, is_staff, may_edit, norm_mobile
 
@@ -58,9 +58,12 @@ def mark_paid(key, order_id, payment):
         rec = RECORD_MODELS[key].objects.select_for_update().filter(data__payOrder=order_id).first()
         if not rec or payment.get('currency') != 'INR' or payment.get('amount') != rec.data.get('payPaise'):
             return None
+        first = not rec.data.get('paymentId')
         rec.data = rules.after_payment(key, rec.data, order_id, payment, timezone.now().isoformat())
         rec.save()
-        return rec
+    if key == 'donations' and first:
+        mails.donation_paid(rec)
+    return rec
 
 
 @require_POST

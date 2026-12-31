@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.3.0 – 2026-12-31
+
+- A new donation needs the donor's PAN, name and address. After the payment the receipt goes to the donor's email address, once `GMAIL_APP_PASSWORD` is set.
+  Deploy the frontend (4.3.0) first: the earlier donation form does not ask for the address.
+
 ## 2.2.0 – 2026-12-31
 
 - Reviews by devotees (`temple/reviews.py`, migration `0028`): one for each paid pooja, order or darshan that is over, on the website after staff

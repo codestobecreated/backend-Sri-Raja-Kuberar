@@ -1,4 +1,4 @@
-"""Mails about an enquiry (an alert to the temple office, a thank-you to the devotee) and the code for a new password. Off until GMAIL_APP_PASSWORD is in .env.
+"""Mails about an enquiry (an alert to the temple office, a thank-you to the devotee), the code for a new password and the receipt of a donation. Off until GMAIL_APP_PASSWORD is in .env.
 
 The texts are in temple/templates/mail. The address in the form can be anybody's, so the thank-you repeats nothing
 that was typed freely (a stranger could send advertising in the temple's name), and only a few go out per address.
@@ -7,7 +7,7 @@ import logging
 import re
 import smtplib
 import threading
-from datetime import timedelta
+from datetime import date, datetime, timedelta
 from email.mime.image import MIMEImage
 from pathlib import Path
 
@@ -19,7 +19,9 @@ from django.db import connection as database
 from django.template.loader import render_to_string
 from django.utils import timezone
 
-from .models import CatalogItem, ContactMessage
+from .models import CatalogItem, ContactMessage, SiteSetting
+
+from .rules import IST
 
 log = logging.getLogger(__name__)
 LOGO = Path(__file__).parent / 'templates' / 'mail' / 'logo.png'
@@ -143,6 +145,29 @@ def password_mail(devotee, code, lang):
     subject = f'புதிய கடவுச்சொல்லுக்கான குறியீடு | {name}' if ta else f'Your code for a new password | {name}'
     return build('password', subject, [devotee.email], [settings.ENQUIRY_EMAIL], {
         'ta': ta, 'site': temple, 'temple': name, 'name': greeting_name(devotee.name), 'code': code})
+
+
+def donation_paid(rec):
+    """The receipt, to the address given with the donation. The devotee can open the same receipt on the website."""
+    if mails_on() and is_email(str(rec.data.get('email') or '').strip()):
+        in_background(lambda: receipt_mail(rec.data).send())
+
+
+def certificate_date(paid_at):
+    """By when the trust gives the certificate (Form 114): 31 May after the financial year of the donation"""
+    day = timezone.localtime(datetime.fromisoformat(paid_at), IST)
+    return date(day.year + (day.month >= 4), 5, 31)
+
+
+def receipt_mail(d):
+    ta, temple = d.get('lang') == 'ta', site()
+    row = SiteSetting.objects.filter(key='trust').first()
+    trust, name = (row.value if row and isinstance(row.value, dict) else {}), temple.get('name_ta' if ta else 'name', '')
+    subject = f'நன்கொடை ரசீது {d["id"]} | {name}' if ta else f'Donation receipt {d["id"]} | {name}'
+    paid = d.get('paidAt') or d.get('created')
+    return build('receipt', subject, [d['email'].strip()], [settings.ENQUIRY_EMAIL], {
+        'ta': ta, 'site': temple, 'temple': name, 'name': greeting_name(d.get('name')), 'd': d, 'amount': f'{d["amount"]:,}', 'trust': trust,
+        'approved': bool(trust.get('approval') and trust.get('pan')), 'at': timezone.localtime(datetime.fromisoformat(paid), IST), 'certificate': certificate_date(paid)})
 
 
 def build(template, subject, to, reply_to, context):

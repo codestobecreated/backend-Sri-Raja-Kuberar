@@ -1,0 +1,17 @@
+{% autoescape off %}{% if ta %}வணக்கம்{% else %}Vanakkam{% endif %}{% if name %} {{ name }}{% endif %},
+
+{% if ta %}உங்கள் நன்கொடை ₹{{ amount }} கிடைத்தது. நன்றி. இது உங்கள் ரசீது.{% else %}We have received your donation of ₹{{ amount }}. Thank you. This is your receipt.{% endif %}
+
+{% if ta %}ரசீது எண்{% else %}Receipt number{% endif %}: {{ d.id }}
+{% if ta %}தேதி{% else %}Date{% endif %}: {{ at|date:"d.m.Y" }}
+{% if ta %}பெயர்{% else %}Name{% endif %}: {{ d.name }}
+{% if ta %}முகவரி{% else %}Address{% endif %}: {{ d.address }}
+PAN: {{ d.pan }}
+{% if ta %}நோக்கம்{% else %}Given for{% endif %}: {{ d.cause }}
+{% if ta %}செலுத்திய விதம்{% else %}Paid by{% endif %}: {% if ta %}ஆன்லைன்{% else %}Online{% endif %}, {{ d.paymentId }}
+{% if approved %}
+{% if ta %}அறக்கட்டளையின் PAN {{ trust.pan }}. வருமான வரிச் சட்டப் பிரிவு 80G (இப்போது 2025 சட்டத்தின் பிரிவு 133) அங்கீகார எண் {{ trust.approval }}. உங்கள் வரிக் கணக்கிற்கான சான்றிதழ் (Form 114) வருமான வரித் தளத்திலிருந்து {{ certificate|date:"d.m.Y" }}-க்குள் வரும். அதுவரை இந்த ரசீதை வைத்திருங்கள்.{% else %}The trust's PAN is {{ trust.pan }}. It is approved for donations under section 80G of the Income-tax Act, 1961 (now section 133 of the Income-tax Act, 2025), approval number {{ trust.approval }}. The certificate for your tax return (Form 114) comes from the Income Tax portal, by {{ certificate|date:"j F Y" }}. Please keep this receipt until then.{% endif %}
+{% endif %}
+{{ temple }}
+{{ site.address }}
+{% endautoescape %}
