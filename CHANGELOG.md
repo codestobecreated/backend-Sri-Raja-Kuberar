@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.2.0 – 2026-12-31
+
+- Reviews by devotees (`temple/reviews.py`, migration `0028`): one for each paid pooja, order or darshan that is over, on the website after staff
+  approve it. `/api/catalog` sends only these; `REVIEWS` items typed in under website content are no longer shown.
+
 ## 2.1.0 – 2026-12-31
 
 - Refunds made in the Razorpay dashboard are noted on the record (webhook events `refund.created`, `refund.processed`, `refund.failed`). A full refund

@@ -1,7 +1,7 @@
 from django.contrib import admin
 
 from .models import (Appointment, Booking, CatalogItem, ContactMessage, DarshanTicket, Devotee, Donation,
-                     EventRegistration, Membership, NewsletterSubscriber, OtpCode, ShopOrder, SiteSetting, Subscription)
+                     EventRegistration, Membership, NewsletterSubscriber, OtpCode, Review, ShopOrder, SiteSetting, Subscription)
 
 
 @admin.register(Devotee)
@@ -42,6 +42,17 @@ class CatalogItemAdmin(admin.ModelAdmin):
 @admin.register(SiteSetting)
 class SiteSettingAdmin(admin.ModelAdmin):
     list_display = ('key', 'updated_at')
+
+
+@admin.register(Review)
+class ReviewAdmin(admin.ModelAdmin):
+    list_display = ('name', 'title', 'rating', 'state', 'created_at')
+    list_filter = ('state', 'rating')
+    search_fields = ('ref', 'name', 'text')
+    readonly_fields = ('ref', 'kind', 'pooja', 'title', 'name', 'city', 'rating', 'text', 'created_at')
+
+    def has_add_permission(self, request):
+        return False
 
 
 @admin.register(ContactMessage)

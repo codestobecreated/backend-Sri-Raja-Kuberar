@@ -1,6 +1,6 @@
 from django.urls import path
 
-from . import accounts, payments, views
+from . import accounts, payments, reviews, views
 
 # No trailing slashes: the frontend reaches these through the Next.js /api proxy.
 urlpatterns = [
@@ -28,6 +28,10 @@ urlpatterns = [
     path('ship/label', payments.ship_label),
     path('courier/status', payments.courier_webhook),
     path('track', views.track),
+    path('reviews/find', reviews.find),
+    path('reviews/write', reviews.write),
+    path('admin/reviews', reviews.staff_list),
+    path('admin/reviews/change', reviews.staff_change),
     path('contact', views.contact),
     path('newsletter', views.newsletter),
 ]

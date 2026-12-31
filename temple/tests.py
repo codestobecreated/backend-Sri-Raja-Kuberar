@@ -729,3 +729,85 @@ class AccountTest(TestCase):
         self.post('profile', key='user', value={'name': 'K', 'email': 'evil@temple.test', 'login': '9000000001', 'hasPassword': False})
         user = self.client.get('/api/state').json()['profile']['user']
         self.assertEqual((user['name'], user['email'], user['login'], user['hasPassword']), ('K', 'kumar@temple.test', '9000000009', True))
+
+
+@override_settings(**LIVE)
+class ReviewTest(TestCase):
+    post, save, booking, sign_in_staff = RulesTest.post, RulesTest.save, RulesTest.booking, RulesTest.sign_in_staff
+    setUp = RulesTest.setUp
+    WORDS = {'id': 'RK1', 'name': 'Kumar', 'city': 'Salem', 'rating': 5, 'text': 'Nalla pooja'}
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_catalog', stdout=StringIO())
+
+    def change(self, key='bookings', ref='RK1', **data):
+        rec = RECORD_MODELS[key].objects.get(ref=ref)
+        rec.data = {**rec.data, **data}
+        rec.save()
+
+    def write(self, **extra):
+        return self.post('reviews/write', {**self.WORDS, **extra})
+
+    def public(self):
+        return self.client.get('/api/catalog').json()['lists']['REVIEWS']
+
+    def mine(self):
+        return self.client.get('/api/state').json()['reviews']
+
+    def test_only_after_a_paid_pooja_that_is_over(self):
+        self.booking()
+        for data in ({}, {'paid': True}, {'paid': True, 'status': 3, 'cancelled': True}, {'paid': False, 'status': 3}):
+            self.change(**data)
+            self.assertEqual(self.write().json()['error'], 'early', data)
+        self.assertEqual(self.mine()['open'], [])
+        self.change(paid=True, cancelled=False, status=0, date='2020-01-01')
+        self.assertEqual(self.mine()['open'][0]['id'], 'RK1')
+        self.assertTrue(self.write().json()['ok'])
+        self.assertEqual((self.mine()['open'], self.mine()['mine'][0]['state']), ([], 'waiting'))
+        self.assertEqual(self.write().json()['error'], 'done')
+
+    def test_words_and_stars_are_needed(self):
+        self.booking()
+        self.change(paid=True, status=3)
+        for wrong in ({'rating': 0}, {'rating': 6}, {'rating': True}, {'rating': '5'}, {'text': ' '}, {'name': ''}, {'text': 'x' * 1001}):
+            self.assertEqual(self.write(**wrong).json()['error'], 'incomplete', wrong)
+
+    def test_from_another_phone_the_mobile_number_is_needed(self):
+        self.booking()
+        self.change(paid=True, status=3)
+        mobile = RECORD_MODELS['bookings'].objects.get(ref='RK1').data['mobile']
+        self.client = self.client_class()
+        self.assertEqual(self.write().status_code, 404)
+        self.assertEqual(self.write(mobile='9111111111').status_code, 404)
+        found = self.post('reviews/find', {'id': 'rk1', 'mobile': mobile}).json()
+        self.assertEqual(set(found['item']), {'id', 'kind', 'pooja', 'title', 'date'})
+        self.assertTrue(self.write(mobile=mobile).json()['ok'])
+        for _ in range(12):
+            last = self.post('reviews/find', {'id': 'RK9', 'mobile': '9222222222'})
+        self.assertEqual(last.status_code, 429)
+
+    def test_on_the_website_only_after_the_office_approves(self):
+        self.booking()
+        self.change(paid=True, status=3)
+        self.write()
+        self.assertEqual(self.public(), [])
+        self.assertEqual(self.client.get('/api/admin/reviews').status_code, 403)
+        self.assertEqual(self.post('admin/reviews/change', {'id': 1, 'state': 'approved'}).status_code, 403)
+        self.sign_in_staff()
+        row = self.client.get('/api/admin/reviews').json()['reviews'][0]
+        self.assertEqual(self.post('admin/reviews/change', {'id': row['id'], 'state': 'x'}).status_code, 400)
+        self.post('admin/reviews/change', {'id': row['id'], 'state': 'approved', 'reply': 'Nandri', 'text': 'changed', 'rating': 1})
+        shown = self.public()[0]
+        self.assertEqual((shown['text'], shown['rating'], shown['reply'], shown['name']), ('Nalla pooja', 5, 'Nandri', 'Kumar'))
+        self.assertFalse({'ref', 'mobile'} & set(shown))
+        self.assertNotIn('RK1', json.dumps(shown))
+        self.post('admin/reviews/change', {'id': row['id'], 'state': 'hidden'})
+        self.assertEqual(self.public(), [])
+
+    def test_staff_cannot_write_for_a_devotee(self):
+        self.booking()
+        self.change(paid=True, status=3)
+        self.client = self.client_class()
+        self.sign_in_staff()
+        self.assertEqual(self.write().status_code, 404)

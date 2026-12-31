@@ -242,6 +242,31 @@ class SiteSetting(models.Model):
         return self.key
 
 
+# ---------------------------------------------------------------- Reviews
+class Review(models.Model):
+    """Written on the website by the devotee of a paid pooja, order or darshan (temple/reviews.py)."""
+    WAITING, APPROVED, HIDDEN = 'waiting', 'approved', 'hidden'
+    STATES = [(WAITING, 'Waiting'), (APPROVED, 'On the website'), (HIDDEN, 'Hidden')]
+
+    ref = models.CharField('Request ID', max_length=40, unique=True, help_text='One review for each request')
+    kind = models.CharField(max_length=20)
+    pooja = models.CharField(max_length=80, blank=True, help_text='Id of the pooja, for its page')
+    title = models.CharField(max_length=200, blank=True)
+    name = models.CharField(max_length=60)
+    city = models.CharField(max_length=60, blank=True)
+    rating = models.PositiveSmallIntegerField()
+    text = models.TextField()
+    reply = models.TextField(blank=True, help_text='Answer of the temple, shown below the review')
+    state = models.CharField(max_length=10, choices=STATES, default=WAITING, db_index=True)
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    class Meta:
+        ordering = ['-created_at', '-id']
+
+    def __str__(self):
+        return f'{self.name} – {self.title or self.ref}'
+
+
 # ---------------------------------------------------------------- Enquiries
 class ContactMessage(models.Model):
     name = models.CharField(max_length=120, blank=True)

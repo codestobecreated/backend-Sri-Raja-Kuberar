@@ -19,7 +19,7 @@ from django.utils.crypto import constant_time_compare, salted_hmac
 from django.views.decorators.csrf import ensure_csrf_cookie
 from django.views.decorators.http import require_GET, require_POST
 
-from . import gateways, mails, rules
+from . import gateways, mails, reviews, rules
 from .models import (RECORD_MODELS, CatalogItem, ContactMessage, Devotee, NewsletterSubscriber,
                      OtpCode, SiteSetting)
 
@@ -149,11 +149,13 @@ def event_seats():
 
 def state_payload(request):
     devotee = current_devotee(request)
+    own = owned_records(request, devotee)
     return {
         'auth': {'devotee': bool(devotee), 'staff': is_staff(devotee), 'mobile': devotee.mobile if devotee else None},
         'profile': {'user': user_payload(devotee), 'family': devotee.family if devotee else None,
                     'addresses': devotee.addresses if devotee else None},
-        'records': owned_records(request, devotee),
+        'records': own,
+        'reviews': reviews.of_visitor(own),
         'member': rules.member_discount(devotee, request.session.session_key),
         'settings': settings_payload(is_staff(devotee)),
         'events': event_seats(),
@@ -182,6 +184,7 @@ def catalog_payload():
             objects[item.collection] = item.data
         else:
             lists[item.collection].append(item.data)
+    lists['REVIEWS'] = reviews.published()  # never typed in: only what devotees wrote after a paid request
     return {'lists': lists, 'objects': objects}
 
 
