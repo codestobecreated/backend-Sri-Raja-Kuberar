@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.4.1 – 2026-12-31
+
+- Photos still loaded from expired Google Maps links are now the ones on our own server (migration `0029`).
+
 ## 2.4.0 – 2026-12-31
 
 - For the admin panel (`temple/office.py`): staff change pooja dates, prices and booking, product prices, MRP and stock, hide products, and see the
