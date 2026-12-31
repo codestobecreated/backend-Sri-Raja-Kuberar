@@ -73,7 +73,7 @@ session, or staff.
 | `DJANGO_BEHIND_PROXY` | `0` | `1` on the server: trust the frontend proxy's X-Forwarded-Host/-Proto (CSRF accepts the live site) |
 | `DJANGO_CSRF_TRUSTED_ORIGINS` | `http://localhost:3000,http://127.0.0.1:3000` | The frontend's address |
 | `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET` | – | Online payment; off while empty. Start with the *test* keys. In the Razorpay dashboard set payment capture to automatic |
-| `RAZORPAY_WEBHOOK_SECRET` | – | Webhook `https://<site>/api/pay/webhook`, event `payment.captured`, with this secret |
+| `RAZORPAY_WEBHOOK_SECRET` | – | Webhook `https://<site>/api/pay/webhook`, events `payment.captured`, `refund.created`, `refund.processed` and `refund.failed`, with this secret. Refunds are made in the Razorpay dashboard; a full refund cancels the record here |
 | `SHIPROCKET_EMAIL`, `SHIPROCKET_PASSWORD` | – | Shiprocket **API user** (Settings → API); courier booking (shop orders and prasadam parcels) is off while empty |
 | `SHIPROCKET_PICKUP` | `Primary` | Pickup location name in Shiprocket |
 | `SHIPROCKET_WEBHOOK_TOKEN` | – | Any long text. The same one goes into Shiprocket → Settings → API → Webhooks, type `x-api-key`, with the address `https://<site>/api/courier/status`. Shiprocket refuses addresses that contain `shiprocket`, and asks to avoid `sr` and `kr` (also in the domain name) |

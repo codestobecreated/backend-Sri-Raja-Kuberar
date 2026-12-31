@@ -305,6 +305,45 @@ class PaymentTest(TestCase):
         self.assertEqual((self.data()['paid'], self.data()['paymentId']), (True, 'pay_1'))
         self.assertEqual(self.hook().status_code, 200)
 
+    def refund(self, amount, state='processed', ref='rfnd_1', payment='pay_1'):
+        entity = {'id': ref, 'payment_id': payment, 'amount': amount, 'currency': 'INR', 'status': state}
+        raw = json.dumps({'event': f'refund.{state}', 'payload': {'refund': {'entity': entity}, 'payment': {'entity': self.payment()}}}).encode()
+        return self.client.post('/api/pay/webhook', raw, content_type='application/json',
+                                headers={'X-Razorpay-Signature': self.sign('hook', raw)}).status_code
+
+    def test_refund(self):
+        self.booking()
+        self.start()
+        self.hook()
+        old = self.data()
+        self.assertEqual(self.refund(5000, 'created'), 200)
+        self.assertEqual((self.data()['refunded'], self.data()['refunds'][0]['state']), (0, 'pending'))
+        for state in ('processed', 'processed', 'created', 'failed'):  # twice, and late ones
+            self.refund(5000, state)
+        self.assertEqual((self.data()['refunded'], len(self.data()['refunds'])), (50, 1))
+        self.assertFalse(self.data().get('cancelled'))
+        self.refund(50000, 'failed', 'rfnd_2')
+        self.assertFalse(self.data().get('cancelled'))
+        self.refund(50000, 'processed', 'rfnd_3')
+        self.assertEqual((self.data()['refunded'], self.data()['cancelled'], self.data()['paid']), (550, True, True))
+        self.sign_in_staff()
+        self.save('bookings', **old)  # an admin page opened before the refund
+        self.assertEqual((self.data()['cancelled'], self.data()['refunded']), (True, 550))
+        self.assertEqual(self.refund(100, payment='pay_unknown'), 200)
+
+    def test_refund_of_one_month_of_a_subscription(self):
+        self.save('subs', id='SB1', plan='Sashti Archana', name='Devi', mobile='9000000009')
+        price = round(self.data('subs', 'SB1')['price'] * 100)
+        with self.on('2027-01-10'):
+            first = self.pay('subs', 'SB1', 1, price)['paidUntil']
+        with self.on('2027-02-08'):
+            second = self.pay('subs', 'SB1', 2, price)['paidUntil']
+        self.assertGreater(second, first)
+        self.refund(price, payment='pay_2')
+        self.assertEqual((self.data('subs', 'SB1')['paidUntil'], self.data('subs', 'SB1').get('cancelled')), (first, None))
+        self.refund(price, ref='rfnd_2', payment='pay_1')
+        self.assertTrue(self.data('subs', 'SB1')['cancelled'])
+
     def test_old_admin_page_cannot_undo_an_online_payment(self):
         self.booking()
         old = self.data()

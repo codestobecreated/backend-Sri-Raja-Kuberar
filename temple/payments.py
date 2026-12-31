@@ -28,6 +28,24 @@ def own_record(request, data):
     return rec if rec and may_edit(request, rec) else None
 
 
+def mark_refund(refund, state):
+    """Notes a refund on the record its payment belongs to. A payment the website never counted has no record to change."""
+    payment, at = str(refund.get('payment_id') or ''), timezone.now().isoformat()
+    if not payment or not refund.get('id'):
+        return
+    with transaction.atomic():
+        for key in PAYABLE:
+            rows = RECORD_MODELS[key].objects.select_for_update()
+            if key == 'subs':
+                rec = next((r for r in rows if any(p['id'] == payment for p in r.data.get('payments') or [])), None)
+            else:
+                rec = rows.filter(data__paymentId=payment).first()
+            if rec:
+                rec.data = rules.after_refund(key, rec.data, refund, state, at)
+                rec.save()
+                return
+
+
 def paise(amount):
     return round(float(amount or 0) * 100)
 
@@ -120,6 +138,8 @@ def pay_webhook(request):
             for key in PAYABLE:
                 if mark_paid(key, payment['order_id'], payment):
                     break
+    elif event.get('event') in rules.REFUND_EVENTS:
+        mark_refund(event['payload']['refund']['entity'], rules.REFUND_EVENTS[event['event']])
     return JsonResponse({'ok': True})
 
 

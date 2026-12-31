@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.0 – 2026-12-31
+
+- Refunds made in the Razorpay dashboard are noted on the record (webhook events `refund.created`, `refund.processed`, `refund.failed`). A full refund
+  cancels it and frees the seat; of a subscription only the refunded month ends.
+
 ## 2.0.0 – 2026-12-30
 
 - Deploy: files that are still needed are no longer removed, the database is copied to `backups/` before each migration, and without PM2 the

@@ -30,7 +30,8 @@ DISPATCHED = 4  # booking status "Prasadam dispatched" (frontend: src/lib/stages
 STAFF_FIELDS = ('courier', 'tracking', 'video', 'cancelled')
 # Written only by temple/payments.py, after Razorpay or Shiprocket has answered
 PAYMENT_FIELDS = ('payOrder', 'payPaise', 'paymentId', 'paidAt')
-SERVER_FIELDS = (*PAYMENT_FIELDS, 'payments', 'shipmentId', 'courierName', 'pickup', 'courierStatus', 'courierAt')
+SERVER_FIELDS = (*PAYMENT_FIELDS, 'payments', 'shipmentId', 'courierName', 'pickup', 'courierStatus', 'courierAt',
+                 'refunds', 'refunded', 'fullyRefunded')
 RENEW_DAYS = 10  # a subscription can be paid again this many days before its month ends (frontend: src/lib/plans.js)
 
 
@@ -245,6 +246,31 @@ def after_payment(key, d, order_id, payment, at):
     return d
 
 
+REFUND_EVENTS = {'refund.created': 'pending', 'refund.processed': 'processed', 'refund.failed': 'failed'}
+
+
+def after_refund(key, d, refund, state, at):
+    """The record after news about a refund made in the Razorpay dashboard. state: 'pending', 'processed' or 'failed'.
+    Money that went back completely ends the record: its seat is free again and nothing is sent. Of a subscription, only that month ends."""
+    known = {r['id']: r for r in d.get('refunds') or []}
+    before = known.get(refund['id'])
+    if before and (before['state'] == 'processed' or state == 'pending'):  # messages can come twice or in the wrong order
+        return d
+    known[refund['id']] = {'id': refund['id'], 'payment': refund['payment_id'], 'amount': refund['amount'] / 100, 'state': state, 'at': at}
+    done = [r for r in known.values() if r['state'] == 'processed']
+    d = {**d, 'refunds': list(known.values()), 'refunded': round(sum(r['amount'] for r in done), 2)}
+    if state != 'processed':
+        return d
+    back = lambda payment: round(sum(r['amount'] for r in done if r['payment'] == payment), 2)
+    if key == 'subs':
+        kept = [p for p in d['payments'] if back(p['id']) < p['amount']]
+        d['paidUntil'] = max((p['until'] for p in kept), default='')
+        everything = not kept
+    else:
+        everything = back(d['paymentId']) >= (d.get('payPaise') or 0) / 100
+    return {**d, 'fullyRefunded': True, 'cancelled': True} if everything else d
+
+
 def after_courier_status(key, d, code, words, at):
     """A status of the parcel from Shiprocket. Messages can come twice or in the wrong order, so nothing ever goes back a step."""
     if d.get('courierStatus') in ('Delivered', 'Returned') or (at and at < (d.get('courierAt') or '')):
@@ -327,10 +353,14 @@ def staff_update(key, old, item):
         elif key == 'subs':
             # an admin page opened before the last payment must not shorten the paid time or stop the plan
             d['paidUntil'] = max(old.get('paidUntil') or '', d.get('paidUntil') or '')
+            if old.get('refunds'):
+                d['paidUntil'] = old.get('paidUntil') or ''
             if not item.get('paid'):
                 d['active'] = old.get('active')
         else:
             d['paidUntil'] = old.get('paidUntil') or ''
+    if old.get('fullyRefunded'):
+        d['cancelled'] = True
     return d
 
 
