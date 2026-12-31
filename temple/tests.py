@@ -842,3 +842,58 @@ class ReviewTest(TestCase):
         self.client = self.client_class()
         self.sign_in_staff()
         self.assertEqual(self.write().status_code, 404)
+
+
+@override_settings(**LIVE)
+class OfficeTest(TestCase):
+    post, save, booking, sign_in_staff = RulesTest.post, RulesTest.save, RulesTest.booking, RulesTest.sign_in_staff
+    setUp = RulesTest.setUp
+
+    @classmethod
+    def setUpTestData(cls):
+        call_command('seed_catalog', stdout=StringIO())
+
+    def change(self, collection, slug, **patch):
+        return self.post('admin/catalog/change', {'collection': collection, 'id': slug, 'patch': patch})
+
+    def test_only_staff(self):
+        for path in ('admin/catalog', 'admin/enquiries'):
+            self.assertEqual(self.client.get('/api/' + path).status_code, 403)
+        self.assertEqual(self.change('PRODUCTS', 'viralli-ghee', price=1).status_code, 403)
+        self.assertEqual(self.post('admin/enquiries/change', {'id': 1, 'answered': True}).status_code, 403)
+
+    def test_pooja(self):
+        self.sign_in_staff()
+        slug = 'sashti-abhishekam'
+        self.assertEqual(self.change('POOJAS', slug, prices={'single': 777}).json()['item']['pkgs'][-1]['price'], 777)
+        self.assertEqual(self.booking()['items']['RK1']['amount'], 777 + rules.PRASADAM_FEE)
+        self.assertEqual(self.change('POOJAS', slug, prices={'single': 0}).status_code, 400)
+        self.assertEqual(self.change('POOJAS', slug, date='2027-02-01', cutoff='2027-02-02').status_code, 400)
+        self.assertEqual(self.change('POOJAS', slug, date='2027-02-01', cutoff='2027-01-31').json()['item']['date'], '2027-02-01')
+        self.change('POOJAS', slug, stopped=True)
+        self.assertIn('closed', self.booking('RK2')['errors']['RK2'])
+        self.change('POOJAS', slug, stopped=False)
+        self.assertEqual(self.booking('RK3')['saved'], ['RK3'])
+
+    def test_product_and_stock(self):
+        self.sign_in_staff()
+        slug = 'viralli-ghee'
+        self.assertEqual(self.change('PRODUCTS', slug, price=400, mrp=350).status_code, 400)
+        self.assertEqual(self.change('PRODUCTS', slug, stock='3').status_code, 400)
+        item = self.change('PRODUCTS', slug, price=310, mrp=350, stock=3).json()['item']
+        self.assertEqual((item['price'], item['stock']), (310, 3))
+        order = lambda ref, qty: self.save('orders', id=ref, mobile='9000000009', items=[{'id': slug, 'qty': qty}])
+        self.assertIn('only 3', order('OD1', 4)['errors']['OD1'])
+        self.assertEqual(order('OD2', 2)['items']['OD2']['items'][0]['price'], 310)
+        rules.take_from_stock(RECORD_MODELS['orders'].objects.get(ref='OD2').data)
+        self.assertEqual(CatalogItem.objects.get(collection='PRODUCTS', slug=slug).data['stock'], 1)
+        self.change('PRODUCTS', slug, shown=False)
+        self.assertNotIn(slug, [p['id'] for p in self.client.get('/api/catalog').json()['lists']['PRODUCTS']])
+        self.assertFalse(next(p for p in self.client.get('/api/admin/catalog').json()['PRODUCTS'] if p['id'] == slug)['shown'])
+
+    def test_enquiries(self):
+        self.post('contact', {'name': 'Devi', 'mobile': '9000000009', 'message': 'Vanakkam', 'answered': True})
+        self.sign_in_staff()
+        first = self.client.get('/api/admin/enquiries').json()['enquiries'][0]
+        self.assertFalse(first['answered'])
+        self.assertTrue(self.post('admin/enquiries/change', {'id': first['id'], 'answered': True}).json()['enquiry']['answered'])

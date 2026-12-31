@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.0 – 2026-12-31
+
+- For the admin panel (`temple/office.py`): staff change pooja dates, prices and booking, product prices, MRP and stock, hide products, and see the
+  enquiries of the contact page and the newsletter addresses.
+- An order can't be larger than the stock, and a product's stock goes down when an order is paid online.
+
 ## 2.3.0 – 2026-12-31
 
 - A new donation needs the donor's PAN, name and address. After the payment the receipt goes to the donor's email address, once `GMAIL_APP_PASSWORD` is set.

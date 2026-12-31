@@ -415,7 +415,7 @@ def contact(request):
     enquiry = ContactMessage.objects.create(
         name=str(data.get('name') or '')[:120], email=str(data.get('email') or '').strip()[:200],
         mobile=str(data.get('mobile') or '')[:20], subject=str(data.get('subject') or '')[:200],
-        message=str(data.get('message'))[:5000], data=data)
+        message=str(data.get('message'))[:5000], data={k: v for k, v in data.items() if k != 'answered'})
     return JsonResponse({'ok': True, 'thanks': mails.enquiry_received(enquiry)})
 
 

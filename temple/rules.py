@@ -111,6 +111,8 @@ def _booking(d):
     pkg = next((p for p in pooja.get('pkgs', []) if d.get('pkg') in (p.get('id'), p.get('name'))), None)
     if not pkg:
         raise Refused('Please choose a package.')
+    if pooja.get('stopped'):  # admin panel: "Stop booking"
+        raise Refused('Booking for this pooja is closed at the moment.')
     d['date'] = _future_date(d.get('date'))
     if seats_taken('bookings', d['date'], pooja['id']) >= int(pooja.get('capacity') or POOJA_CAPACITY):
         raise Refused('Sorry, this date is now full. Please choose another date.')
@@ -130,11 +132,23 @@ def _order(d):
         slug = line.get('id') if isinstance(line, dict) else None
         product = _item('PRASADAM' if str(slug or '').startswith('p-') else 'PRODUCTS', slug)
         qty = _count(line.get('qty'), 1, 100, 'Quantity')
+        left = product.get('stock')  # prasadam is not counted
+        if left is not None and qty > left:
+            raise Refused(f"Sorry, only {left} of {product['name']} left." if left else f"Sorry, {product['name']} is out of stock.")
         lines.append({'id': product['id'], 'name': product['name'], 'qty': qty, 'price': product['price']})
         total += product['price'] * qty
     if not lines:
         raise Refused('Your cart is empty.')
     d.update(items=lines, amount=total + (0 if total >= FREE_SHIPPING_FROM else SHIPPING_FEE))
+
+
+def take_from_stock(d):
+    """After an order is paid. Never below 0: two people can pay for the last one at the same moment."""
+    for line in d.get('items') or []:
+        item = CatalogItem.objects.select_for_update().filter(collection='PRODUCTS', slug=line['id']).first()
+        if item and item.data.get('stock') is not None:
+            item.data = {**item.data, 'stock': max(0, item.data['stock'] - line['qty'])}
+            item.save()
 
 
 def _donation(d):

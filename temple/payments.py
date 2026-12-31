@@ -61,6 +61,8 @@ def mark_paid(key, order_id, payment):
         first = not rec.data.get('paymentId')
         rec.data = rules.after_payment(key, rec.data, order_id, payment, timezone.now().isoformat())
         rec.save()
+        if key == 'orders' and first:
+            rules.take_from_stock(rec.data)
     if key == 'donations' and first:
         mails.donation_paid(rec)
     return rec
